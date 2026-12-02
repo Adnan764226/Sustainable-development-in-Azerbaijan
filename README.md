@@ -1,2 +1,2 @@
-# Developin-Undeveloped-Regions-in-Azerbaijan
+# Developing-Undeveloped-Regions-in-Azerbaijan
 Sustainable Development Regions of Azerbaijan
