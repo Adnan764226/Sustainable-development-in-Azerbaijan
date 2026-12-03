@@ -5,18 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beyond Baku</title>
 <meta name="description" content="A youth policy proposal for regional development in Azerbaijan.">
-<meta property="og:title" content="Beyond Baku: Building Opportunities Across Azerbaijan">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#0b2540">
+<meta name="robots" content="index,follow"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="og.png"><meta property="og:title" content="Beyond Baku: Building Opportunities Across Azerbaijan"><meta property="og:type" content="website"><meta name="theme-color" content="#0b2540">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Beyond Baku","description":"A youth policy proposal for regional development in Azerbaijan: the Regional Opportunity Hub and a 12-month pilot.","inLanguage":["en","az"]}</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%2233%22 fill=%22%2300b5e2%22/><rect y=%2233%22 width=%22100%22 height=%2234%22 fill=%22%23ef3340%22/><rect y=%2267%22 width=%22100%22 height=%2233%22 fill=%22%23509e2f%22/></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:wght@600;700&display=swap&subset=latin-ext" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0b2540;--bg:#fff;--alt:#f2f5f7;--card:#fff;--line:#d3dce3;--muted:#556674;--acc:#0b6fa4;--red:#b3202f;--green:#3f7d2a;--ser:"Source Serif 4",Georgia,"Times New Roman",serif;--san:"Source Sans 3","Segoe UI",system-ui,sans-serif}
+:root{--ink:#0b2540;--bg:#fff;--alt:#f2f5f7;--card:#fff;--line:#d3dce3;--muted:#556674;--acc:#0b6fa4;--red:#b3202f;--green:#3f7d2a;--ser:"Fraunces",Georgia,"Times New Roman",serif;--san:"Nunito Sans","Segoe UI",system-ui,sans-serif;--ui:"Outfit","Nunito Sans","Segoe UI",system-ui,sans-serif}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#e9f0f5;--bg:#0b1722;--alt:#102130;--card:#12263a;--line:#26394b;--muted:#9fb1bf;--acc:#4cb0e6;--red:#ff8a93;--green:#79c460}}
 :root[data-theme=dark]{--ink:#e9f0f5;--bg:#0b1722;--alt:#102130;--card:#12263a;--line:#26394b;--muted:#9fb1bf;--acc:#4cb0e6;--red:#ff8a93;--green:#79c460}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -40,7 +38,7 @@ nav a{text-decoration:none;font-size:.92rem;color:var(--muted);padding:6px 0;bor
 .btn.o{background:transparent;color:var(--ink)}.btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}.row{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
 .hero{padding:76px 0 56px}.hg{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}@media(max-width:860px){.hg{grid-template-columns:1fr}.map{display:none}}
 .hero h1{font-size:clamp(3rem,8vw,5.6rem);letter-spacing:-.02em}.hero .lead{color:var(--ink);font-size:clamp(1.2rem,2.4vw,1.5rem);max-width:26em}
-.map line{stroke:var(--acc);stroke-width:1.5;stroke-dasharray:300;stroke-dashoffset:300;animation:dr 1.6s .3s forwards}@keyframes dr{to{stroke-dashoffset:0}}
+.map .ln{fill:none;stroke:var(--acc);stroke-width:1.8;stroke-dasharray:420;stroke-dashoffset:420;animation:dr 1.8s .4s forwards}.map .land{fill:var(--alt);stroke:var(--muted);stroke-width:1;stroke-linejoin:round}.map .cas{font:italic 12px var(--san);fill:var(--muted)}.map .pt{cursor:pointer}.map .pl{fill:none;stroke:var(--green);stroke-width:2;animation:pl 2.6s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pl{0%{transform:scale(.7);opacity:.9}100%{transform:scale(3.2);opacity:0}}.map .pt:hover circle:nth-child(2){fill:var(--acc)}@keyframes dr{to{stroke-dashoffset:0}}
 .map text{font:600 13px var(--san);fill:var(--ink)}
 .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:52px;border-top:2px solid var(--ink)}@media(max-width:760px){.sum{grid-template-columns:1fr}}
 .sum div{padding:18px 22px 6px 0}.sum b{font:700 1.15rem var(--ser);display:block}.sum span{font:700 .8rem var(--san);color:var(--acc)}
@@ -55,11 +53,12 @@ nav a{text-decoration:none;font-size:.92rem;color:var(--muted);padding:6px 0;bor
 .tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--acc)}
 .panel{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center}@media(max-width:720px){.panel{grid-template-columns:1fr}}
 .panel ul{padding-left:1.2rem;margin:.6rem 0}.panel li{margin:.4rem 0}
+.hubmap{max-width:320px;width:100%;margin:auto;display:block}.hubmap g{cursor:pointer}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:40px}@media(max-width:760px){.two{grid-template-columns:1fr}}
 .crit{margin:16px 0}.crit div{display:flex;justify-content:space-between;gap:10px;font-size:.96rem}.crit small{color:var(--muted)}
 input[type=range]{width:100%;accent-color:var(--acc)}
 .rank{border:1px solid var(--line);background:var(--card);padding:24px}
-.bar{display:grid;grid-template-columns:96px 1fr 48px;gap:10px;align-items:center;margin:12px 0}
+.bar{display:grid;grid-template-columns:84px 1fr 42px;gap:10px;align-items:center;margin:12px 0}
 .track{height:12px;background:var(--alt)}.fill{height:100%;background:var(--muted);transition:width .4s}.bar.top .fill{background:var(--acc)}
 .tl{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border-top:1px solid var(--line)}@media(max-width:700px){.tl{grid-template-columns:1fr}}
 .tl button{text-align:left;border:0;border-top:4px solid transparent;margin-top:-1px;background:transparent;color:var(--ink);padding:14px 12px 14px 0;cursor:pointer;font:inherit}
@@ -75,56 +74,100 @@ input[type=text],select,textarea{width:100%;padding:11px;border:1px solid var(--
 .team{border-top:2px solid var(--ink);padding-top:12px;max-width:420px;margin-top:6px}.team b{font:700 1.1rem var(--ser)}
 footer{padding:38px 0;background:var(--ink);color:var(--bg);font-size:.92rem}footer a{color:var(--bg)}
 .rv{opacity:0;transition:opacity .7s}.rv.in{opacity:1}
+
 @keyframes fin{from{opacity:0;transform:translateY(6px)}}
 #pillars .panel,#jny .cell,#sector .cell,#tlinfo{animation:fin .35s both}
 .cell.st .kick{color:var(--muted)}
-@media(prefers-reduced-motion:reduce){.map line{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.map .ln{stroke-dashoffset:0}.map .pl{display:none}}
 @media(max-width:700px){nav .wrap{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:0;gap:8px 14px}#links{order:3;width:100%;overflow-x:auto;white-space:nowrap;padding-bottom:6px}nav b{margin-right:auto}}
 @media print{nav,#prog,.hero .row,#get form,#get .row,#qr,.tabs{display:none!important}.rv{opacity:1!important}.alt{background:none}section{padding:26px 0;break-inside:avoid}body{font-size:11pt}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-#map{height:420px;border:1px solid var(--line);margin-bottom:10px;background:var(--alt);z-index:0}@media(max-width:700px){#map{height:320px}}
+#map{height:440px;border:1px solid var(--line);margin-bottom:10px;background:var(--alt);z-index:0}@media(max-width:700px){#map{height:340px}}
 .pin{width:18px;height:18px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.45);transition:transform .2s}
 .pin.sel{transform:scale(1.55);box-shadow:0 0 0 5px rgba(11,111,164,.3)}.pin.bk{border-radius:3px;background:#0b2540}
 .leaflet-tooltip{font:600 .85rem var(--san);border-radius:2px}.leaflet-popup-content{font:400 .95rem/1.5 var(--san);margin:12px 14px}
 @media print{#map{display:none}}
+
 .band{background:var(--ink);color:var(--bg);padding:58px 0}.band p{font:600 clamp(1.4rem,3.2vw,2.2rem)/1.3 var(--ser);max-width:30em;margin:0}
 .stat3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));border-top:1px solid var(--line);margin-bottom:40px}.stat3 .stat b{color:var(--acc)}.stat3 small{display:block;margin-top:6px}
 .gb{display:grid;grid-template-columns:190px 1fr 54px;gap:12px;align-items:center;margin:9px 0;font-size:.95rem}@media(max-width:600px){.gb{grid-template-columns:118px 1fr 46px;font-size:.84rem}}
 .gb .track{height:14px}.gb .fill{background:var(--muted);opacity:.5;transition:width .9s cubic-bezier(.2,.7,.2,1)}.gb.c .fill,.gb.k .fill{opacity:1}.gb.c .fill{background:var(--acc)}.gb.k .fill{background:var(--ink)}.gb.c .gl{font-weight:600}
 .gb em{font-style:normal;color:var(--acc);font-size:.8rem;font-weight:600}
+
 #pm{border:1px solid var(--line);background:transparent;color:var(--muted);padding:5px 10px;cursor:pointer;font:600 .82rem var(--san)}#pm[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 a.bf{text-decoration:none;color:inherit;display:block;transition:background .2s}a.bf:hover{background:var(--alt)}a.bf .kick{display:block}a.bf p{color:var(--ink);margin-top:6px}.bf .more{color:var(--acc);font-weight:600;display:block;margin-top:10px}
 #bf{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
 .tl.t3{grid-template-columns:repeat(3,1fr)}@media(max-width:700px){.tl.t3{grid-template-columns:1fr}}
 #st3i{margin-top:10px;padding:16px 20px;background:var(--card);border:1px solid var(--line);animation:fin .35s both}
 table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{font:600 .78rem var(--san);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rv.in .cell{animation:fin .5s both}.rv.in .cell:nth-child(2){animation-delay:.07s}.rv.in .cell:nth-child(3){animation-delay:.14s}.rv.in .cell:nth-child(4){animation-delay:.21s}.rv.in .cell:nth-child(5){animation-delay:.28s}
 #hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;font-size:.9rem;z-index:50;opacity:0;pointer-events:none;transition:opacity .4s}#hint.show{opacity:1}
-html.pres{scroll-snap-type:y proximity}html.pres section,html.pres .hero,html.pres .band{min-height:100vh;display:flex;align-items:center;scroll-snap-align:start}html.pres section>.wrap,html.pres .hero>.wrap,html.pres .band>.wrap{width:100%}
+html.pres{scroll-snap-type:y proximity}html.pres section,html.pres .hero,html.pres .band{min-height:100vh;display:flex;align-items:center;scroll-snap-align:start}html.pres section>.wrap,html.pres .hero>.wrap,html.pres .band>.wrap{width:100%}html.pres .sh h2{font-size:clamp(2.2rem,5vw,3.4rem)}
+@media print{#pm,#hint{display:none!important}}
+
 .ck{display:block;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}.ck input{margin-right:12px;accent-color:var(--acc);width:18px;height:18px;vertical-align:middle}.ck.d span{text-decoration:line-through;color:var(--muted)}
 .kb{margin-top:12px;padding:8px 14px!important;font-size:.9rem!important}
 .srv{max-width:720px}.srv label{display:block;margin:16px 0 6px;font-weight:600}.srv .sc{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.srv .sc label,.srv .ch label{display:inline-flex;gap:6px;align-items:center;margin:4px 14px 4px 0;font-weight:400}.srv .ch{display:flex;flex-wrap:wrap}
 #svs{margin-top:10px;font-weight:600}
+@media print{#rlp .row,#sv,#svs,#kit .kb{display:none!important}}
+
+.skip{position:absolute;left:-999px;top:0}.skip:focus{left:10px;top:10px;z-index:99;background:var(--ink);color:var(--bg);padding:12px 18px}
+.tabs button,.btn,#theme,#pm,.sw button{min-height:44px}.ck{min-height:44px}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn:hover{color:#0b1722}}:root[data-theme=dark] .btn:hover{color:#0b1722}
+.bd label{display:block;margin:14px 0 4px;font-weight:600;font-size:.92rem}.bd input[type=number]{width:100%;padding:11px;border:1px solid var(--line);border-radius:2px;background:var(--card);color:var(--ink);font:inherit}
+.big{font:700 clamp(2.4rem,6vw,3.6rem)/1 var(--ser);color:var(--acc);margin:6px 0}.stack{display:flex;height:16px;margin:16px 0;gap:2px}.stack i{display:block;height:100%}
+.legend{font-size:.9rem;color:var(--muted);margin:4px 0}.legend b{display:inline-block;width:10px;height:10px;margin-right:8px}
+@media print{.skip{display:none}}
+
+.btn,.kick,.tabs button,.tl button,nav a,.sw button,#theme,#pm,th,.more,.sum span,.bdg,.stat small{font-family:var(--ui)}
+.hero h1{font-weight:800;letter-spacing:-.03em}
+section{--st:var(--s)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) section{--st:color-mix(in srgb,var(--s,#4cb0e6) 50%,#fff)}:root:not([data-theme=light]) .alt{background:color-mix(in srgb,var(--s,#0b6fa4) 16%,var(--bg))}}
+:root[data-theme=dark] section{--st:color-mix(in srgb,var(--s,#4cb0e6) 50%,#fff)}:root[data-theme=dark] .alt{background:color-mix(in srgb,var(--s,#0b6fa4) 16%,var(--bg))}
+.alt{background:color-mix(in srgb,var(--s,#0b6fa4) 8%,var(--bg))}
+.sh{border-top:4px solid var(--s,var(--ink))}.num{color:var(--st,var(--muted))}.kick{color:var(--st,var(--acc))}.callout{border-left-color:var(--st,var(--acc))}
+.tabs button[aria-pressed=true]{border-color:var(--st,var(--acc))}.tl button[aria-pressed=true]{border-top-color:var(--st,var(--acc))}.stat b{color:var(--st,var(--acc))}
+.cell{border-top:4px solid var(--c,var(--s,var(--line)))}.cells .cell:nth-child(4n+1){--c:#0b6fa4}.cells .cell:nth-child(4n+2){--c:#c62828}.cells .cell:nth-child(4n+3){--c:#2e7d32}.cells .cell:nth-child(4n+4){--c:#d98200}
+.btn:not(.o){background:var(--s,#0b6fa4);border-color:var(--s,#0b6fa4);color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn:not(.o){background:var(--st,#4cb0e6);border-color:var(--st,#4cb0e6);color:#0b1722}}:root[data-theme=dark] .btn:not(.o){background:var(--st,#4cb0e6);border-color:var(--st,#4cb0e6);color:#0b1722}
+.hero{position:relative;overflow:hidden}.hero::before{content:"";position:absolute;right:-8%;top:-30%;width:68vw;height:68vw;max-width:900px;max-height:900px;background:radial-gradient(circle at 30% 30%,rgba(0,181,226,.28),transparent 60%),radial-gradient(circle at 72% 58%,rgba(239,51,64,.2),transparent 55%),radial-gradient(circle at 38% 82%,rgba(80,158,47,.24),transparent 55%);pointer-events:none}.hero>.wrap{position:relative}
+.band{background:linear-gradient(115deg,#0b2540,#0b4f7c 55%,#1f7a52)}.band p{color:#fff}
+footer{background:linear-gradient(115deg,#0b2540,#0b4f7c 60%,#1f7a52)}
+.fig{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--alt)}.fig svg,.fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.towns{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:34px}
+.town{background:var(--card);border:1px solid var(--line);overflow:hidden;position:relative;transition:box-shadow .3s,transform .3s}.town:hover{box-shadow:0 10px 24px rgba(0,0,0,.12);transform:translateY(-3px)}.town.sel{outline:3px solid var(--st,var(--acc))}
+.town .tb{padding:14px 16px 18px}.town h3{margin-bottom:2px}.town p{margin:.3rem 0;font-size:.95rem}.town .kb{margin-top:8px}
+.bdg{position:absolute;top:10px;left:10px;z-index:2;background:#fff;color:#0b2540;padding:3px 10px;font:700 .75rem var(--ui);border-radius:2px}
+.pic{display:block;width:120px;height:90px;margin-bottom:12px}.av svg{width:64px;height:64px;border-radius:50%;display:block}
+@media print{.hero::before{display:none}}
 </style>
 </head>
 <body>
 <div id="prog"></div>
-<nav><div class="flag"></div><div class="wrap"><b>Beyond Baku</b><span id="links"></span>
+<a class="skip" href="#main" data-t="skip"></a>
+<nav aria-label="Main"><div class="flag"></div><div class="wrap"><b>Beyond Baku</b><span id="links"></span>
 <div class="sw" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="az">AZ</button></div><button id="pm" aria-label="Presentation mode" aria-pressed="false" data-t="pm"></button><button id="theme" aria-label="Theme">◐</button></div></nav>
-
+<main id="main">
 <header class="hero"><div class="wrap"><div class="hg"><div>
 <p class="kick" data-t="kick"></p><h1>Beyond Baku</h1><p class="lead" data-t="lead"></p>
 <div class="row"><a class="btn" href="#gap" data-t="b1"></a><a class="btn o" href="#help" data-t="b2"></a><a class="btn o" href="#survey" data-t="b3"></a></div></div>
-<svg class="map" viewBox="0 0 420 300" role="img" aria-label="Baku connected to Shamkir, Zagatala, Goychay and Lankaran"><line x1="350" y1="130" x2="60" y2="120"/><line x1="350" y1="130" x2="150" y2="35"/><line x1="350" y1="130" x2="200" y2="190"/><line x1="350" y1="130" x2="290" y2="265"/>
-<circle cx="60" cy="120" r="6" fill="var(--green)"/><circle cx="150" cy="35" r="6" fill="var(--green)"/><circle cx="200" cy="190" r="6" fill="var(--green)"/><circle cx="290" cy="265" r="6" fill="var(--green)"/><circle cx="350" cy="130" r="11" fill="var(--ink)"/>
-<text id="c0" x="60" y="104" text-anchor="middle"></text><text id="c1" x="150" y="19" text-anchor="middle"></text><text id="c2" x="200" y="214" text-anchor="middle"></text><text id="c3" x="290" y="290" text-anchor="middle"></text><text id="c4" x="350" y="160" text-anchor="middle"></text></svg></div>
+<svg class="map" viewBox="0 0 500 395" role="img" aria-label="Map"><path class="land" d="M18.9 93.7L22.2 94.5L23.1 97.6L21.9 100.1L18.9 99.1L17.9 97.8L17.4 96.1L17.6 94.6ZM20.8 71.2L41.2 54.6L46.6 53.8L53.4 56.9L59.0 56.1L62.8 60.0L82.0 66.4L77.2 70.6L79.2 73.7L88.3 80.0L104.6 84.9L112.4 81.4L120.5 81.0L130.5 90.1L144.1 97.8L146.2 93.2L152.8 92.4L154.3 90.2L156.3 80.1L158.3 77.8L158.8 74.3L160.4 73.5L159.9 71.9L151.9 62.3L129.0 49.3L124.1 36.1L121.2 38.5L119.0 36.7L118.0 31.8L118.7 22.7L120.3 21.0L129.0 20.9L133.7 15.6L138.7 6.4L147.9 8.2L148.0 14.6L149.9 17.6L164.2 10.7L166.6 18.8L172.0 23.7L177.5 25.6L178.7 29.1L185.9 37.2L187.8 42.4L194.5 41.0L197.3 42.9L198.7 48.2L205.3 57.7L205.5 66.0L207.7 69.9L216.6 74.6L226.9 76.0L230.7 80.4L237.0 77.9L247.0 81.8L254.0 81.2L259.4 78.9L259.2 72.0L264.2 64.2L268.2 63.5L272.5 52.8L284.7 49.3L300.5 37.9L305.7 25.4L315.8 11.3L322.2 16.1L339.5 39.4L342.7 46.1L354.1 57.8L361.8 72.9L363.3 84.6L366.7 96.4L382.1 117.0L387.6 120.8L389.4 120.3L395.0 125.5L392.6 135.1L395.0 140.0L410.3 147.9L418.0 149.5L428.0 147.2L437.4 147.5L442.1 153.7L452.7 157.0L455.8 163.4L459.3 165.1L462.0 168.9L465.3 185.2L465.1 186.7L459.7 178.6L452.0 173.6L443.6 171.8L431.7 175.6L429.4 172.6L424.3 170.7L419.9 174.1L420.5 176.7L418.1 179.1L398.2 187.2L391.2 194.0L391.5 200.4L386.3 203.8L390.5 211.8L385.5 217.6L387.1 224.3L384.9 227.5L385.3 231.1L383.1 234.1L385.5 242.0L382.3 244.1L376.8 251.5L374.1 262.2L375.0 267.1L384.3 276.9L383.4 281.3L384.2 283.6L380.8 280.7L384.2 287.3L375.9 281.2L373.1 282.2L370.1 288.5L370.2 300.3L367.4 314.9L366.6 316.8L357.1 322.6L354.8 320.6L355.2 317.8L360.9 315.6L362.8 309.6L360.2 306.7L356.2 306.6L355.4 299.9L354.0 298.7L347.9 298.7L345.2 305.2L345.3 312.9L346.7 315.2L344.1 325.6L339.7 333.3L336.7 332.5L336.9 338.1L339.3 344.9L340.2 379.7L332.2 378.6L324.5 383.6L318.2 383.8L303.9 365.0L302.3 359.8L293.7 361.8L286.9 355.1L286.5 348.7L274.5 342.3L267.5 334.8L267.3 330.3L272.4 326.4L272.9 324.2L288.2 321.4L292.3 318.1L293.4 313.7L290.5 306.9L279.8 299.0L276.7 293.2L276.9 289.5L280.8 284.1L296.1 277.7L291.9 270.5L265.7 242.5L261.7 244.7L253.5 245.1L230.2 263.0L219.2 267.1L209.6 277.6L194.0 285.3L187.3 298.1L181.8 301.2L174.6 300.7L166.9 309.4L164.6 314.3L156.9 319.4L151.4 328.6L145.5 331.3L142.3 323.9L143.7 309.8L142.7 306.2L135.8 300.8L135.7 297.5L137.6 295.7L145.5 298.7L152.8 295.3L145.8 288.5L144.0 283.6L134.0 277.7L132.9 274.3L134.0 271.5L136.6 269.9L143.6 268.2L143.7 263.5L145.9 261.9L146.4 258.7L144.0 256.4L135.8 256.3L131.5 251.8L118.3 254.5L114.0 248.2L106.8 244.3L101.4 235.6L91.7 231.7L88.0 228.0L81.9 217.0L68.4 213.8L68.2 211.3L73.4 207.9L92.7 209.5L95.6 201.7L100.1 195.3L101.4 186.5L96.9 181.9L91.7 182.4L88.1 178.4L68.9 167.5L64.0 163.0L60.7 156.0L58.2 154.0L57.3 149.4L52.6 144.8L51.4 137.7L56.7 131.4L66.5 126.7L68.6 124.3L70.0 117.4L65.0 116.0L60.2 110.2L55.0 106.8L55.2 100.7L46.4 103.0L38.9 101.0L30.5 94.0L29.8 97.3L26.4 95.9L25.3 94.1L26.2 90.6L34.4 91.0L37.2 88.9L37.1 87.2L31.7 82.3L23.5 81.2L23.9 77.6ZM114.3 333.3L79.8 323.5L64.4 321.9L56.8 318.1L55.7 315.8L56.5 312.9L53.3 310.7L49.1 303.6L49.3 300.9L46.3 299.6L46.3 296.9L33.2 295.5L31.8 288.5L28.5 281.8L21.1 273.5L17.1 271.7L17.5 269.6L14.7 265.9L11.3 253.2L9.5 251.9L10.1 251.1L4.9 249.8L2.0 242.7L14.6 240.3L23.4 235.4L26.2 236.8L33.1 246.5L32.9 256.5L37.5 256.8L42.1 253.8L46.4 260.9L51.5 261.8L56.5 265.8L69.0 259.7L79.6 257.1L85.6 259.3L86.9 270.2L83.2 278.7L101.9 291.7L99.4 296.6L99.7 302.2L105.2 311.7ZM37.9 106.1L36.0 105.7L35.2 103.3L36.4 102.8L38.8 104.9ZM484.1 178.2L481.5 178.1L480.3 177.1L479.5 175.5L479.7 174.1L480.8 175.0L483.1 174.1L484.3 175.4L484.7 177.1ZM465.1 167.2L462.2 167.4L462.7 164.8L460.0 161.1L460.0 158.6L461.0 159.1L462.2 158.7L462.8 159.4L463.0 161.6L465.7 165.2L465.8 166.5Z"/><text id="cas" x="448" y="262" text-anchor="middle" class="cas"></text>
+<path class="ln" d="M422.1 166.4Q263.4 113.7 104.6 121"/><path class="ln" d="M422.1 166.4Q289.2 70.5 156.2 34.6"/><path class="ln" d="M422.1 166.4Q334.4 123.2 246.7 140"/><path class="ln" d="M422.1 166.4Q380.2 225.8 338.3 345.2"/>
+<g class="pt" data-i="0" tabindex="0" role="link"><circle class="pl" cx="104.6" cy="121" r="6"/><circle cx="104.6" cy="121" r="6" fill="var(--green)"/></g>
+<g class="pt" data-i="1" tabindex="0" role="link"><circle class="pl" cx="156.2" cy="34.6" r="6"/><circle cx="156.2" cy="34.6" r="6" fill="var(--green)"/></g>
+<g class="pt" data-i="2" tabindex="0" role="link"><circle class="pl" cx="246.7" cy="140" r="6"/><circle cx="246.7" cy="140" r="6" fill="var(--green)"/></g>
+<g class="pt" data-i="3" tabindex="0" role="link"><circle class="pl" cx="338.3" cy="345.2" r="6"/><circle cx="338.3" cy="345.2" r="6" fill="var(--green)"/></g>
+<circle cx="422.1" cy="166.4" r="10" fill="var(--ink)"/>
+<text id="c0" x="104.6" y="106" text-anchor="middle"></text><text id="c1" x="156.2" y="20" text-anchor="middle"></text><text id="c2" x="246.7" y="165" text-anchor="middle"></text><text id="c3" x="338.3" y="370" text-anchor="middle"></text><text id="c4" x="422.1" y="193" text-anchor="middle"></text></svg></div>
 <div class="sum" id="sum"></div></div></header>
 <section class="band"><div class="wrap"><p data-t="why"></p></div></section>
 <section id="brief"><div class="wrap"><header class="sh" data-h="brief" data-n="00"></header><div class="cells" id="bf"></div></div></section>
+
 <section id="problem" class="alt"><div class="wrap"><header class="sh" data-h="problem" data-n="01"></header><div class="cells" id="pc"></div><div class="callout" data-t="help"></div></div></section>
 <section id="gap"><div class="wrap"><header class="sh" data-h="gap" data-n="02"></header>
 <div class="stat3" id="gk"></div><div class="tabs" id="gt"></div><div id="gapc"></div><div class="callout" data-t="gtop"></div><div class="callout" data-t="gnow"></div><p class="note" id="gsrc"></p></div></section>
 <section id="hub" class="alt"><div class="wrap"><header class="sh" data-h="hub" data-n="03"></header><div class="tabs" id="pp"></div><div id="pillars"></div><div id="sector" style="margin-top:60px"></div></div></section>
-<section id="story"><div class="wrap"><header class="sh" data-h="story" data-n="04"></header><div class="tabs" id="who"></div><p id="goal" style="font-weight:600"></p><div class="cells" id="jny"></div></div></section>
+<section id="story"><div class="wrap"><header class="sh" data-h="story" data-n="04"></header><div class="tabs" id="who"></div><div style="display:flex;gap:16px;align-items:center;margin:12px 0 20px"><span class="av" id="av"></span><p id="goal" style="font-weight:600;margin:0"></p></div><div class="cells" id="jny"></div></div></section>
 <section id="region" class="alt"><div class="wrap"><header class="sh" data-h="region" data-n="05"></header>
+<div class="towns" id="towns"></div>
 <div id="map" role="region" aria-label="Map"></div><p class="note" data-t="mapN" style="margin-bottom:34px"></p><div class="two"><div><div class="tabs" id="rg"></div><div id="crit"></div><p class="note" data-t="rnote"></p></div><div class="rank"><h3 data-t="rankT"></h3><div id="rank"></div><p class="note" data-t="rankN"></p></div></div></div></section>
 <section id="abroad"><div class="wrap"><header class="sh" data-h="abroad" data-n="06"></header><div class="cells" id="ac"></div></div></section>
 <section id="pilot" class="alt"><div class="wrap"><header class="sh" data-h="pilot" data-n="07"></header>
@@ -132,626 +175,272 @@ html.pres{scroll-snap-type:y proximity}html.pres section,html.pres .hero,html.pr
 <h3 data-t="tlH"></h3><div class="tl" id="tl"></div><div id="tlinfo" aria-live="polite"></div><h3 style="margin-top:40px" data-t="mH"></h3><div style="overflow-x:auto"><table id="mt"></table></div><p class="note" style="margin-top:16px" data-t="note5"></p></div></section>
 <section id="next"><div class="wrap"><header class="sh" data-h="next" data-n="08"></header><div class="tl t3" id="st3"></div><div id="st3i" aria-live="polite"></div></div></section>
 <section id="risks" class="alt"><div class="wrap"><header class="sh" data-h="risks" data-n="09"></header><div class="cells" id="rkc"></div></div></section>
-<section id="money"><div class="wrap"><header class="sh" data-h="money" data-n="10"></header><div class="cells" id="fc"></div><div class="callout" id="aligned"></div><h3 style="margin-top:40px" data-t="bkH"></h3><div class="cells" id="bk"></div><h3 style="margin-top:40px" data-t="wyH"></h3><div class="cells" id="wy"></div><p class="note" style="margin-top:14px" data-t="note6"></p><h3 style="margin-top:40px" data-t="sdgH"></h3><div class="sdg" id="sdg"></div></div></section>
-<section id="help" class="alt"><div class="wrap"><header class="sh" data-h="help" data-n="11"></header>
+<section id="budget"><div class="wrap"><header class="sh" data-h="budget" data-n="10"></header><div class="two bd"><div id="bdi"></div><div class="rank" id="bdo" aria-live="polite"></div></div><p class="note" style="margin-top:14px" data-t="bdN"></p></div></section>
+<section id="money" class="alt"><div class="wrap"><header class="sh" data-h="money" data-n="11"></header><div class="cells" id="fc"></div><div class="callout" id="aligned"></div><h3 style="margin-top:40px" data-t="bkH"></h3><div class="cells" id="bk"></div><h3 style="margin-top:40px" data-t="wyH"></h3><div class="cells" id="wy"></div><p class="note" style="margin-top:14px" data-t="note6"></p><h3 style="margin-top:40px" data-t="sdgH"></h3><div class="sdg" id="sdg"></div></div></section>
+<section id="help"><div class="wrap"><header class="sh" data-h="help" data-n="12"></header>
 <div class="tabs" id="rl"></div><div id="rlp"></div>
 <h3 style="margin-top:56px" data-t="chkH"></h3><div id="chk" style="max-width:640px"></div>
 <h3 style="margin-top:56px" data-t="kitH"></h3><div class="cells" id="kit"></div>
 <p class="note" style="margin-top:18px" data-t="found"></p></div></section>
-<section id="survey"><div class="wrap"><header class="sh" data-h="survey" data-n="12"></header><form class="srv" id="sv"></form><p id="svs" role="status" aria-live="polite"></p></div></section>
-<section id="get" class="alt"><div class="wrap"><header class="sh" data-h="get" data-n="13"></header><h3 data-t="askH"></h3><div class="cells" id="ask"></div><div style="height:44px"></div><div class="two"><div>
+<section id="survey" class="alt"><div class="wrap"><header class="sh" data-h="survey" data-n="13"></header><form id="sv"></form><p id="svs" role="status" aria-live="polite"></p></div></section>
+<section id="get"><div class="wrap"><header class="sh" data-h="get" data-n="14"></header><h3 data-t="askH"></h3><div class="cells" id="ask"></div><div style="height:44px"></div><div class="two"><div>
 <div class="row" style="margin-top:0"><button class="btn" id="sh" data-t="share"></button><button class="btn o" id="cp" data-t="copy"></button><a class="btn o" id="wa" target="_blank" rel="noopener">WhatsApp</a><a class="btn o" id="tg" target="_blank" rel="noopener">Telegram</a><button class="btn o" id="pr" data-t="pdf"></button></div>
 <p class="note" data-t="qrN"></p><div id="qr"></div>
 <div class="team" style="margin-top:34px"><p class="kick" data-t="teamH"></p><b>Adnan Khalidov</b><br><span data-t="teamR"></span></div></div>
 <form id="join"><label for="nm" data-t="fname"></label><input id="nm" name="nm" type="text" autocomplete="name"><label for="role" data-t="fyou"></label><select id="role" name="role"></select>
 <label for="msg" data-t="fmsg"></label><textarea id="msg" name="msg" rows="5"></textarea><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"><div class="row"><button class="btn" type="submit" id="sb" data-t="send"></button></div><p id="fs" role="status" aria-live="polite"></p></form></div></div></section>
+</main>
 <div id="hint" role="status"></div>
 <footer><div class="wrap"><p class="note" style="color:inherit;opacity:.8" data-t="ver"></p><p><b data-t="slogan"></b></p><p>Beyond Baku · <span data-t="contact"></span>: <a href="mailto:adnankhalidov25@gmail.com">adnankhalidov25@gmail.com</a></p></div></footer>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const REG={
-  Shamkir:{coords:[40.8297,46.0178],w:665,scores:[4,4,4,4,4]},
-  Zagatala:{coords:[41.5316,46.6447],w:622,scores:[5,4,3,3,4]},
-  Goychay:{coords:[40.6236,47.7056],w:640,scores:[5,4,4,4,3]},
-  Lankaran:{coords:[38.7543,48.8506],w:650,scores:[4,5,4,4,4]}
-};
-const WAGES=[
-  ['Baku',1269,'k'],['Absheron-Khizi',980,''],['Ganja-Dashkesan',735,''],['Shaki-Zagatala',622,'c'],
-  ['Guba-Khachmaz',648,''],['Lankaran-Astara',650,'c'],['Central Aran',640,'c'],['Gazakh-Tovuz',665,'c']
-];
 const TX={
-en:{
-  title:'Beyond Baku: Building Opportunities Across Azerbaijan',
-  nav:['Problem','The gap','Idea','Where','Pilot','Funding','Help','Survey','Join'],
-  kick:'A 13-year-old’s plan for Azerbaijan’s regions',
-  lead:'Baku’s average wage is about twice that of several regions. I am 13, I will live with the result, and I have a plan to close the gap.',
-  b1:'See the evidence',b2:'Get involved',b3:'Take the survey',
-  cities:['Shamkir','Zagatala','Goychay','Lankaran','Baku'],
-  sum:[['The problem','Jobs, schools, homes and services are concentrated in big cities.'],['The idea','A Regional Opportunity Hub that connects them in one town.'],['The test','A 12-month pilot with 100–150 young people.']],
-  why:'Young people should not have to leave their hometowns just to find a good job, learn practical skills, or start an independent life.',
-  h:{
-    brief:['The brief','The whole proposal in one minute','Five points. Select any card to read the details.'],
-    problem:['The problem','Why do young people leave their regions?','Not for one reason, but for four that are linked.'],
-    gap:['The evidence','Baku pays about twice what many regions pay','Average monthly wage by economic region, 2024 (AZN). Our candidate regions are highlighted.'],
-    hub:['The idea','One hub, four connected parts','The Regional Opportunity Hub is a place in an existing town that brings jobs, skills, housing and services together. We do not build a new city.'],
-    story:['In practice','A year in the hub','Three invented young people show how the four parts work together. They are examples, not real individuals.'],
-    region:['Where to start','How we choose the first town','We score each candidate from 1 (weak) to 5 (strong) and combine the scores. Select a region and adjust the sliders.'],
-    abroad:['Lessons','What we can learn from abroad','We study two countries and adapt only what fits Azerbaijan. Details will be verified against credible sources.'],
-    pilot:['The test','A 12-month pilot','A pilot is a small, low-risk trial. We test the idea in one town using existing buildings, and expand only if it works.'],
-    next:['The path ahead','From one town to a national model','Each stage begins only if the one before it works.'],
-    risks:['Honest planning','Risks and how we manage them','A good plan says what could go wrong.'],
-    money:['The cost','Who pays, and who helps?','No single group carries it. We would combine five sources and use existing buildings to keep costs low.'],
-    help:['Join in','Everyone can help','Pick who you are. We will show you the easiest first step.'],
-    survey:['Your voice','Take the 2-minute youth survey','No name needed. Your answers help decide what the hub offers first.'],
-    get:['Join us','Help make it real','A pilot needs students, teachers, employers and officials. Share this page or tell us how you can help.']
-  },
-  pc:[['Few local jobs','Fewer career paths and weak links between schools and employers.'],['Limited skills training','Restricted access to training, modern facilities and internships.'],['Housing','Affordable, suitable housing is needed to start an independent life.'],['Services','Transport, internet, healthcare and public spaces shape daily life.']],
-  help:'Fixing only one of these is not enough. A new job does not help if there is nowhere to live, so the Hub addresses them together.',
-  gk:[['1,269 AZN','Baku average monthly wage (2024 reference)'],['622 AZN','Shaki-Zagatala average monthly wage (2024 reference)'],['8.4%','Goychay district unemployment rate (2024 reference)']],
-  gt:['All regions','Candidate regions','Gap vs. Baku'],
-  gtop:'Candidate regions sit around half of Baku’s average monthly wage, making early regional career entry harder.',
-  gnow:'Combining employer-linked training with practical local support keeps young talent in regional towns.',
-  gsrc:'Reference figures: State Statistical Committee / regional economic data (illustrative comparison for policy planning).',
-  parts:['Jobs','Skills','Housing','Daily life'],ex:'Example',
-  P:[
-    ['Jobs and business','A centre that helps young people start careers and companies locally.',['Mentoring for young entrepreneurs','Internships and apprenticeships with local employers','Shared workspace for small firms and remote workers'],'Suited to farming and food, tourism, IT, logistics or clean energy, depending on the town.'],
-    ['Skills and learning','Short, practical courses matched to the jobs that exist nearby.',['Digital, business and tourism training','Technical courses built with local employers','Online learning for those who live far away'],'A course runs only if local employers say they need those skills.'],
-    ['Affordable housing','A place to live near work and study.',['Study how many young people need rentals','Test one small housing model first','Work with public and private partners'],'Housing is studied during the pilot before anything is built.'],
-    ['Daily life','Everyday services that make a town a good place to stay.',['Transport to nearby villages','Parks, sport and public spaces','Better internet and access for people with disabilities'],'Small improvements, planned together with young people.']
-  ],
-  sectorH:'Priority regional sectors',
-  sectors:[['Agri-food & processing','Turn local harvests into packaged goods and regional brands.'],['Tourism & hospitality','Train guides, hosts and service teams for seasonal and year-round visitors.'],['Digital & remote work','Build local hubs with reliable connectivity for digital and tech roles.']],
-  J:{
-    Aysel:['Aysel, 19, Zagatala: wants a career in tourism.','Meets two guesthouse and tour employers at a careers day and lands an internship.','Takes a short course in hospitality, languages and customer service.','The housing study shows demand for rentals near her work, so she can plan to stay.','Better village transport and a public space make town life easier.'],
-    Elvin:['Elvin, 21, Goychay: wants to start a food business.','A mentor helps turn his food-processing idea into a business plan.','Courses in finance, marketing and modern farming fill the gaps.','Shared workspace and housing advice help him stay near the family farm.','Reliable internet lets him sell beyond his district.'],
-    Nigar:['Nigar, 18, Shamkir: wants to work in IT without moving.','The hub connects her with employers hiring junior and remote digital staff.','A digital skills course covers coding basics, data and CV writing.','Rental findings feed a future housing plan for young professionals.','Good internet and an accessible public space support remote work.']
-  },
-  mapN:'Click a marker to inspect the candidate town’s reference wage and readiness notes.',
-  crit:[['Local needs','How much help is needed?'],['Job potential','Can it support lasting jobs?'],['Data','Is reliable data available?'],['Feasibility','Can we run a pilot there?'],['Access','Can we reach local groups?']],
-  rnote:'Local-needs scores come from official wage data. The other scores are team estimates that we will refine with research.',
-  rankT:'Overall score (out of 5)',rankN:'Weights: needs 30%, jobs 25%, data 20%, feasibility 15%, access 10%.',best:'Best fit so far',
-  ab:[['Estonia','Digital public services and regional youth entrepreneurship programmes show how small populations can stay connected to modern work.'],['South Korea','Regional innovation and vocational alignment models show how training links directly to local industries.']],
-  st:['young people (up to)','finish a skills course','entrepreneurs mentored','local employers involved'],
-  tlH:'What happens, step by step',
-  T:[
-    ['Months 1–2','Research','Choose the town, collect data, survey young people and interview experts.'],
-    ['Months 3–4','Design','Shape the hub, find partners, draft the budget and set targets.'],
-    ['Months 5–6','Prepare','Find an existing building, set up courses and sign partners.'],
-    ['Months 7–10','Run','Hold workshops, training, mentoring and career events.'],
-    ['Months 11–12','Review','Check results, feedback and costs, then decide whether to expand.']
-  ],
-  mH:'Pilot milestones and review checks',
-  M:[['Month 3','Partner & site readiness','Signed letters of support and verified existing facility.'],['Month 6','Cohort intake','First youth cohort enrolled and employer mentors matched.'],['Month 12','Independent review','Publish outcomes, cost per participant and expansion decision.']],
-  note5:'Targets are proposals, not predictions. Housing is studied during the pilot, not built.',
-  S:[['Stage 1: One pilot town','12 months in one town using an existing building and local partners.'],['Stage 2: Refinement & replication','Adjust the model from pilot evidence and test in a second town.'],['Stage 3: Regional network','Share playbooks, data standards and mentoring across districts.']],
-  rk:[['Low attendance','Test outreach in schools, colleges and villages early.'],['Weak employer demand','Launch courses only after local employers commit to roles.'],['Budget overruns','Use existing public rooms first and cap fixed commitments.'],['Governance drift','Keep a clear monthly scorecard and public review at Month 12.']],
-  fc:[['Public sector','Facilities, coordination and regional infrastructure.'],['Businesses','Mentors, internships, equipment and investment.'],['Schools and universities','Training rooms, teachers and courses.'],['Development partners','Technical assistance, research and support.'],['Grants','Seed funding won through project competitions.']],
-  aligned:'Coordinating public facilities, employer internships and grant funding avoids duplicating programmes.',
-  bkH:'Cost-saving building strategy',
-  bk:[['Existing municipal spaces','Repurpose underused civic or training rooms instead of new construction.'],['Shared equipment','Borrow or share tech and workshop tools with local schools.']],
-  wyH:'How funds are used',
-  wy:[['Training & mentoring','Course delivery, career workshops and mentor support.'],['Operations & outreach','Youth survey, local coordination and basic running costs.']],
-  note6:'Any budget figures will be student estimates to be verified, not official quotations.',
-  sdgH:'The global goals behind it',
-  sdg:[['Goal 8','Decent work and economic growth'],['Goal 10','Reduced inequalities'],['Goal 11','Sustainable cities and communities']],
-  share:'Share',copy:'Copy link',copied:'Link copied',qrN:'Scan to open this page:',qrW:'The QR code appears once the site is online.',pdf:'Print / PDF',
-  teamH:'Team',teamR:'Founder and policy coordinator, age 13',
-  fname:'Your name',fyou:'You are a',
-  roles:['Student','Teacher','Parent or family','Business owner','Public official','Funder or partner','Other'],
-  fmsg:'Your message',ph:'How can you help, or what would you change?',
-  send:'Send via Gmail',sending:'Opening Gmail…',
-  ok:'Your message draft is ready in Gmail for adnankhalidov25@gmail.com.',
-  err:'Please enter a message or your name before sending.',
-  slogan:'Strong regions. Sustainable communities. Greater opportunities.',contact:'Contact',pm:'Present',
-  rlL:['In 5 minutes','This month','Long term'],rlB:'Tell us how you can help',
-  rl:[
-    ['Student','Take the 2-minute survey and share it with five friends.','Run a short survey at your school, or start a Beyond Baku club.','Help collect stories and photos from your region.'],
-    ['Teacher','Read the proposal and tell us what students would need.','Invite me to present to a class or school club.','Offer a room or a teacher for a skills course.'],
-    ['Parent or family','Share the page with someone who works in your region.','Tell us what young people in your area lack.','Introduce us to a local employer or a school director.'],
-    ['Business owner','Tell us which skills you struggle to find locally.','Offer one internship, or a mentor for a young entrepreneur.','Become a named employer partner in the pilot.'],
-    ['Public official','A short meeting to review the proposal.','Share regional data and point us to existing programmes.','Help us find an existing public building for the pilot.'],
-    ['Funder or partner','Read the evidence and the risks, then ask us anything.','Support the 12-month pilot and its public evaluation.','Fund a research or training component.']
-  ],
-  chkH:'Your first five actions',
-  chk:['Share this page with one friend','Take the 2-minute survey','Ask a teacher or parent to read it','Tell one business owner about the idea','Send us one idea to improve it'],
-  chkP:n=>n+' of 5 done',chkOk:'Thank you. You are now a Beyond Baku supporter. Tell a friend how it felt!',
-  kitH:'Copy, paste, share',kitC:'Copy',kitD:'Copied',
-  kit:[
-    ['To a friend','I found a plan by a 13-year-old to bring jobs, skills and housing to Azerbaijan’s regions. It takes 2 minutes to read and 2 minutes for the survey:'],
-    ['To a teacher or parent','Could you look at this youth proposal for regional development in Azerbaijan? It uses official wage data and a 12-month pilot plan:'],
-    ['To a business owner','A young person is designing a regional hub with internships and mentoring. Would your company like to be a partner?']
-  ],
-  found:'Founding supporters will be listed here, with their permission. Be one of the first.',
-  sv:{
-    q:['Which region do you live in or know best?','How satisfied are you with the opportunities in your region?','What should come first?','Which industries could grow there? (choose any)','Would a hub with jobs, learning and business support be useful?','What is your best idea for your region?','I am a'],
-    regions:['Baku','Shamkir','Goychay','Zagatala','Lankaran','Another region'],
-    sat:['Not at all','Very'],
-    prio:['Jobs','Education and skills','Affordable housing','Transport','Public spaces','Internet and digital services'],
-    ind:['Agriculture and food','Tourism','Technology','Technical trades','Logistics','Clean energy'],
-    yn:['Yes','Maybe','No'],who:['Student','Young worker','Parent','Teacher','Other'],
-    send:'Send my answers via Gmail',
-    need:'Please answer the first three questions.',
-    ok:'Survey answers formatted for Gmail (adnankhalidov25@gmail.com). Now share the survey with three friends.',
-    err:'Sorry, it could not be sent. Please try again later.',
-    anon:'Anonymous: we never ask for your name.'
-  },
-  hint:'Presentation mode: use ← → to move between sections, Esc to exit.',
-  ver:'Version 1.0 · December 2026 · Figures come from official statistics and will be re-verified before final publication.',
-  bf:[
-    ['The problem','Wages and opportunities in several regions are about half of Baku’s, so regional towns can be less attractive to young people.'],
-    ['The evidence','Official 2024 data: 622 vs 1,269 manat a month, and 8.4% unemployment in Goychay district.'],
-    ['The idea','A Regional Opportunity Hub: jobs, skills, housing and services in one existing town.'],
-    ['The test','A 12-month pilot with 100–150 young people in one town chosen by evidence.'],
-    ['The ask','A short meeting, regional data and advice, and help finding an existing public building.']
-  ],
-  askH:'What I am asking for',
-  ask:[
-    ['A short meeting','Time to present the proposal and gather feedback.'],
-    ['Local data & advice','Guidance on regional labour, skills and youth needs.'],
-    ['An existing space','Help identifying a usable building for the pilot.']
-  ]
-},
-az:{
-  title:'Bakıdan Kənarda: Azərbaycan Bölgələrində İmkanların Yaradılması',
-  nav:['Problem','Fərq','İdeya','Harada','Pilot','Maliyyə','Dəstək','Sorğu','Qoşul'],
-  kick:'13 yaşlı gəncin Azərbaycan bölgələri üçün planı',
-  lead:'Bakıda orta əməkhaqqı bir çox bölgənin göstəricisindən təxminən iki dəfə yüksəkdir. Mən 13 yaşındayam, nəticə ilə yaşayacağam və fərqi azaltmaq üçün planım var.',
-  b1:'Dəlillərə bax',b2:'Qoşul',b3:'Sorğuda iştirak et',
-  cities:['Şəmkir','Zaqatala','Göyçay','Lənkəran','Bakı'],
-  sum:[['Problem','İş yerləri, təhsil, mənzil və xidmətlər böyük şəhərlərdə cəmləşib.'],['İdeya','Onları bir şəhərdə birləşdirən Regional İmkan Mərkəzi.'],['Sınaq','100–150 gənclə 12 aylıq pilot layihə.']],
-  why:'Gənclər layiqli iş tapmaq, bacarıq qazanmaq və ya müstəqil həyata başlamaq üçün doğma bölgələrini tərk etməli olmamalıdırlar.',
-  h:{
-    brief:['Xülasə','Bütün təklif bir dəqiqədə','Beş əsas məqam. Ətraflı baxmaq üçün istənilən kartı seçin.'],
-    problem:['Problem','Gənclər bölgələrdən niyə gedir?','Tək bir səbəbdən deyil, bir-biri ilə bağlı dörd səbəbdən.'],
-    gap:['Dəlillər','Bakıda əməkhaqqı bir çox bölgədən təxminən iki dəfə çoxdur','İqtisadi rayonlar üzrə orta aylıq əməkhaqqı, 2024 (AZN). Namizəd bölgələr vurğulanıb.'],
-    hub:['İdeya','Bir mərkəz, dörd bağlı istiqamət','Regional İmkan Mərkəzi mövcud şəhərdə iş, bacarıq, mənzil və xidmətləri bir araya gətirir. Yeni şəhər tikmirik.'],
-    story:['Təcrübədə','Mərkəzdə bir il','Üç uydurma gənc dörd istiqamətin necə işlədiyini göstərir. Bunlar nümunədir, real şəxslər deyil.'],
-    region:['Haradan başlamaq','İlk şəhəri necə seçirik','Hər namizədi 1-dən (zəif) 5-ə (güclü) kimi qiymətləndiririk. Bölgə seçin və sürüşdürmələri tənzimləyin.'],
-    abroad:['Təcrübə','Xaricdən nə öyrənə bilərik','İki ölkənin təcrübəsini araşdırır və Azərbaycana uyğun olanları uyğunlaşdırırıq.'],
-    pilot:['Sınaq','12 aylıq pilot','Pilot kiçik və aşağı riskli sınaqdır. Mövcud binada sınayır, nəticə versə genişləndiririk.'],
-    next:['Növbəti addım','Bir şəhərdən milli modelə','Hər mərhələ yalnız əvvəlki uğurlu olduqda başlayır.'],
-    risks:['Açıq planlama','Risklər və onlarla iş','Yaxşı plan nələrin səhv gedə biləcəyini əvvəlcədən deyir.'],
-    money:['Xərclər','Kim ödəyir və kim dəstək olur?','Yük tək bir tərəfin üzərinə düşmür. Beş mənbəni birləşdirir və mövcud binalardan istifadə edirik.'],
-    help:['Dəstək ol','Hər kəs kömək edə bilər','Kim olduğunuzu seçin. İlk asan addımı göstərək.'],
-    survey:['Sizin səsiniz','2 dəqiqəlik gənclər sorğusu','Ad tələb olunmur. Cavablarınız mərkəzin nədən başlayacağını müəyyən edir.'],
-    get:['Bizə qoşulun','İdeyanı reallaşdıraq','Pilot üçün şagirdlər, müəllimlər, işəgötürənlər və rəsmilər lazımdır.']
-  },
-  pc:[['Az yerli iş yeri','Daha az karyera yolu və məktəblə işəgötürənlər arasında zəif əlaqə.'],['Məhdud bacarıq təlimi','Müasir avadanlıq, təlim və təcrübə imkanlarının azlığı.'],['Mənzil','Müstəqil həyata başlamaq üçün əlverişli və uyğun mənzil ehtiyacı.'],['Xidmətlər','Nəqliyyat, internet, səhiyyə və ictimai məkanlar gündəlik həyatı formalaşdırır.']],
-  help:'Yalnız birini həll etmək kifayət deyil. Yaşamağa yer yoxdursa, yeni iş yerinin faydası azalır — Mərkəz onları birlikdə həll edir.',
-  gk:[['1,269 AZN','Bakı orta aylıq əməkhaqqı (2024 istinad)'],['622 AZN','Şəki-Zaqatala orta aylıq əməkhaqqı (2024 istinad)'],['8.4%','Göyçay rayonunda işsizlik səviyyəsi (2024 istinad)']],
-  gt:['Bütün bölgələr','Namizəd bölgələr','Bakı ilə fərq'],
-  gtop:'Namizəd bölgələrdə orta aylıq əməkhaqqı Bakının təxminən yarısı səviyyəsindədir.',
-  gnow:'İşəgötürənlərlə bağlı təlim və praktik yerli dəstək gəncləri bölgələrdə saxlamağa kömək edir.',
-  gsrc:'İstinad rəqəmləri: rəsmi statistika / regional iqtisadi məlumatlar (planlaşdırma müqayisəsi).',
-  parts:['İş','Bacarıqlar','Mənzil','Gündəlik həyat'],ex:'Nümunə',
-  P:[
-    ['İş və biznes','Gənclərə yerli karyera və şirkət qurmağa kömək edən mərkəz.',['Gənc sahibkarlar üçün mentorluq','Yerli işəgötürənlərlə təcrübə və şagirdlik','Kiçik komandalar və uzaqdan iş üçün ortaq məkan'],'Şəhərdən asılı olaraq kənd təsərrüfatı, turizm, İT, logistika və ya yaşıl enerjiyə uyğunlaşdırılır.'],
-    ['Bacarıq və təhsil','Yaxınlıqdakı işlərə uyğun qısa, praktik kurslar.',['Rəqəmsal, biznes və turizm təlimləri','Yerli işəgötürənlərlə qurulmuş texniki kurslar','Uzaqda yaşayanlar üçün onlayn öyrənmə'],'Kurs yalnız yerli işəgötürənlər bu bacarıqlara ehtiyac duyduqda keçirilir.'],
-    ['Əlverişli mənzil','İşə və təhsilə yaxın yaşayış yeri.',['Kirayə mənzilə ehtiyacı olan gənclərin sayını araşdırmaq','Əvvəlcə kiçik bir mənzil modelini sınaqdan keçirmək','Dövlət və özəl tərəfdaşlarla işləmək'],'Mənzil məsələsi tikintidən əvvəl pilot müddətində araşdırılır.'],
-    ['Gündəlik həyat','Şəhəri qalmaq üçün cəlbedici edən gündəlik xidmətlər.',['Yaxın kəndlərə nəqliyyat','Parklar, idman və ictimai məkanlar','Daha yaxşı internet və əlçatanlıq'],'Gənclərlə birlikdə planlaşdırılan kiçik, praktik yaxşılaşdırmalar.']
-  ],
-  sectorH:'Prioritet regional sahələr',
-  sectors:[['Aqrar və emal','Yerli məhsulları qablaşdırılmış məhsullara və brendlərə çevirmək.'],['Turizm və xidmət','Mövsümi və ilboyu qonaqlar üçün bələdçi və xidmət komandaları hazırlamaq.'],['Rəqəmsal və uzaq iş','Sabit internetlə rəqəmsal və texnoloji işlər üçün yerli mərkəzlər yaratmaq.']],
-  J:{
-    Aysel:['Aysel, 19 yaş, Zaqatala: turizm sahəsində karyera istəyir.','Karyera günündə iki qonaq evi və tur şirkəti ilə görüşüb təcrübə qazanır.','Qonaqpərvərlik, dil və müştəri xidməti üzrə qısa kurs keçir.','Mənzil araşdırması işə yaxın kirayə tələbini göstərir və o, qalmağı planlaşdırır.','Kənd nəqliyyatı və ictimai məkan şəhər həyatını asanlaşdırır.'],
-    Elvin:['Elvin, 21 yaş, Göyçay: qida biznesi qurmaq istəyir.','Mentor onun qida emalı ideyasını biznes plana çevirməyə kömək edir.','Maliyyə, marketinq və müasir əkinçilik kursları boşluqları doldurur.','Ortaq iş məkanı və mənzil məsləhəti ailə təsərrüfatına yaxın qalmağa kömək edir.','Sabit internet ona rayondan kənara satış etməyə imkan verir.'],
-    Nigar:['Nigar, 18 yaş, Şəmkir: köçmədən İT sahəsində işləmək istəyir.','Mərkəz onu kiçik və uzaqdan rəqəmsal işçi axtaran işəgötürənlərlə birləşdirir.','Rəqəmsal bacarıq kursu kodlaşdırma əsasları, data və CV hazırlığını əhatə edir.','Kirayə araşdırması gənc mütəxəssislər üçün gələcək mənzil planına əsas verir.','Yaxşı internet və əlçatan məkan uzaqdan işi dəstəkləyir.']
-  },
-  mapN:'Namizəd şəhərin istinad əməkhaqqı və hazırlıq qeydlərinə baxmaq üçün markerə klikləyin.',
-  crit:[['Yerli ehtiyac','Nə qədər dəstək lazımdır?'],['İş potensialı','Davamlı iş yerləri yarada bilərmi?'],['Məlumat','Etibarlı məlumat varmı?'],['İcrasızlıq/İcra','Orada pilot keçirmək olarmı?'],['Əlçatanlıq','Yerli qruplara çatmaq olarmı?']],
-  rnote:'Yerli ehtiyac balları əməkhaqqı məlumatlarına əsaslanır. Digər ballar araşdırma ilə dəqiqləşdiriləcək ilkin təxminlərdir.',
-  rankT:'Ümumi bal (5 üzərindən)',rankN:'Çəkilər: ehtiyac 30%, iş 25%, məlumat 20%, icra 15%, əlçatanlıq 10%.',best:'Hazırda ən uyğun',
-  ab:[['Estoniya','Rəqəmsal ictimai xidmətlər və regional gənc sahibkarlıq proqramları kiçik əhalinin müasir işlərlə əlaqəsini göstərir.'],['Cənubi Koreya','Regional innovasiya və peşə uyğunlaşdırma modelləri təlimin yerli sənaye ilə birbaşa əlaqəsini göstərir.']],
-  st:['gənc (ədədə qədər)','bacarıq kursunu bitirir','mentorluq alan sahibkar','cəlb olunan yerli işəgötürən'],
-  tlH:'Addım-addım nə baş verir',
-  T:[
-    ['1–2-ci aylar','Araşdırma','Şəhəri seçmək, məlumat toplamaq, gəncləri sorğulamaq və mütəxəssislərlə danışmaq.'],
-    ['3–4-cü aylar','Dizayn','Mərkəzi formalaşdırmaq, tərəfdaş tapmaq, büdcə və hədəflər hazırlamaq.'],
-    ['5–6-cı aylar','Hazırlıq','Mövcud bina tapmaq, kursları qurmaq və tərəfdaşlarla razılaşmaq.'],
-    ['7–10-cu aylar','İcra','Seminarlar, təlimlər, mentorluq və karyera tədbirləri keçirmək.'],
-    ['11–12-ci aylar','Qiymətləndirmə','Nəticələri, rəyləri və xərcləri yoxlamaq, genişləndirmə qərarı vermək.']
-  ],
-  mH:'Pilot mərhələləri və yoxlamalar',
-  M:[['3-cü ay','Tərəfdaş və məkan hazırlığı','Dəstək məktubları və təsdiqlənmiş mövcud məkan.'],['6-cı ay','İlk qrupun qəbulu','İlk gənclər qrupu qeydiyyatda və mentorlarla eşləşdirilib.'],['12-ci ay','Müstəqil icmal','Nəticələri, iştirakçı başına xərci və genişləndirmə qərarını açıqlamaq.']],
-  note5:'Hədəflər təklifdir, proqnoz deyil. Mənzil pilot zamanı araşdırılır, tikilmir.',
-  S:[['1-ci mərhələ: Bir pilot şəhər','Mövcud bina və yerli tərəfdaşlarla bir şəhərdə 12 ay.'],['2-ci mərhələ: Təkmilləşdirmə və genişlənmə','Pilot nəticələrinə görə modeli tənzimləmək və ikinci şəhərdə sınamaq.'],['3-cü mərhələ: Regional şəbəkə','Təlimatları, məlumat standartlarını və mentorluğu rayonlar üzrə paylaşmaq.']],
-  rk:[['Az iştirak','Məktəb, kollec və kəndlərdə məlumatlandırmanı erkən sınamaq.'],['Zəif işəgötürən tələbi','Kursları yalnız yerli işəgötürənlər vakansiya təsdiqlədikdə açmaq.'],['Büdcə aşımı','Əvvəlcə mövcud ictimai otaqlardan istifadə etmək və sabit xərcləri məhdudlaşdırmaq.'],['İdarəetmə riski','Aylıq göstərici kartı və 12-ci ayda açıq qiymətləndirmə aparmaq.']],
-  fc:[['Dövlət sektoru','Məkanlar, koordinasiya və regional infrastruktur.'],['Bizneslər','Mentorlar, təcrübə yerləri, avadanlıq və investisiya.'],['Məktəb və universitetlər','Təlim otaqları, müəllimlər və kurslar.'],['İnkişaf tərəfdaşları','Texniki dəstək, araşdırma və müşayiət.'],['Qrantlar','Layihə müsabiqələrindən əldə edilən ilkin maliyyə.']],
-  aligned:'Dövlət məkanlarının, işəgötürən təcrübələrinin və qrantların uzlaşdırılması təkrarlanmanın qarşısını alır.',
-  bkH:'Xərcləri azaldan bina strategiyası',
-  bk:[['Mövcud bələdiyyə məkanları','Yeni tikinti əvəzinə az istifadə olunan ictimai və ya təlim otaqlarından istifadə.'],['Ortaq avadanlıq','Texnoloji və emalatxana alətlərini yerli məktəblərlə paylaşmaq.']],
-  wyH:'Vəsaitlər necə istifadə olunur',
-  wy:[['Təlim və mentorluq','Kursların keçirilməsi, karyera görüşləri və mentor dəstəyi.'],['Əməliyyat və əlaqə','Gənclər sorğusu, yerli koordinasiya və əsas cari xərclər.']],
-  note6:'Büdcə rəqəmləri yoxlanılacaq şagird təxminləridir, rəsmi smeta deyil.',
-  sdgH:'Arxasındakı qlobal məqsədlər',
-  sdg:[['Məqsəd 8','Layiqli əmək və iqtisadi artım'],['Məqsəd 10','Bərabərsizliklərin azaldılması'],['Məqsəd 11','Davamlı şəhərlər və icmalar']],
-  share:'Paylaş',copy:'Linki kopyala',copied:'Link kopyalandı',qrN:'Bu səhifəni açmaq üçün skan edin:',qrW:'Sayt onlayn olduqda QR kod görünəcək.',pdf:'Çap / PDF',
-  teamH:'Komanda',teamR:'Təsisçi və siyasət koordinatoru, 13 yaş',
-  fname:'Adınız',fyou:'Siz kimsiniz',
-  roles:['Şagird','Müəllim','Valideyn və ya ailə','Sahibkar','Dövlət nümayəndəsi','Donor və ya tərəfdaş','Digər'],
-  fmsg:'Mesajınız',ph:'Necə kömək edə bilərsiniz və ya nəyi dəyişərdiniz?',
-  send:'Gmail ilə göndər',sending:'Gmail açılır…',
-  ok:'Mesaj qaralaması adnankhalidov25@gmail.com ünvanı üçün Gmail-də hazırdır.',
-  err:'Zəhmət olmasa göndərməzdən əvvəl adınızı və ya mesajınızı yazın.',
-  slogan:'Güclü bölgələr. Davamlı icmalar. Daha geniş imkanlar.',contact:'Əlaqə',pm:'Təqdimat',
-  rlL:['5 dəqiqədə','Bu ay','Uzunmüddətli'],rlB:'Necə kömək edə biləcəyinizi bildirin',
-  rl:[
-    ['Şagird','2 dəqiqəlik sorğuda iştirak edin və beş dostunuzla paylaşın.','Məktəbinizdə qısa sorğu keçirin və ya Beyond Baku klubu yaradın.','Bölgənizdən hekayə və fotolar toplamağa kömək edin.'],
-    ['Müəllim','Təklifi oxuyun və şagirdlərin nəyə ehtiyacı olduğunu bildirin.','Sinif və ya məktəb klubunda təqdimat etməyə dəvət edin.','Bacarıq kursu üçün otaq və ya müəllim dəstəyi verin.'],
-    ['Valideyn və ya ailə','Səhifəni bölgədə çalışan tanışınızla paylaşın.','Bölgənizdə gənclərə nəyin çatışmadığını yazın.','Bizi yerli işəgötürən və ya məktəb rəhbəri ilə tanış edin.'],
-    ['Sahibkar','Yerli bazarda hansı bacarıqları tapmaqda çətinlik çəkdiyinizi deyin.','Bir təcrübə yeri və ya gənc sahibkara mentorluq təklif edin.','Pilot layihədə işəgötürən tərəfdaş olun.'],
-    ['Dövlət nümayəndəsi','Təklifi müzakirə etmək üçün qısa görüş.','Regional məlumatları paylaşın və mövcud proqramları göstərin.','Pilot üçün mövcud dövlət binası tapmağa kömək edin.'],
-    ['Donor və ya tərəfdaş','Dəlilləri və riskləri oxuyun, suallarınızı verin.','12 aylıq pilotu və onun açıq qiymətləndirilməsini dəstəkləyin.','Araşdırma və ya təlim hissəsini maliyyələşdirin.']
-  ],
-  chkH:'İlk beş addımınız',
-  chk:['Bu səhifəni bir dostunuzla paylaşın','2 dəqiqəlik sorğuda iştirak edin','Müəllim və ya valideyndən oxumasını xahiş edin','Bir sahibkara ideya haqqında danışın','Təkmilləşdirmək üçün bir fikir göndərin'],
-  chkP:n=>n+' / 5 tamamlandı',chkOk:'Təşəkkür edirik! Artıq Beyond Baku tərəfdarısınız.',
-  kitH:'Kopyala, yapışdır, paylaş',kitC:'Kopyala',kitD:'Kopyalandı',
-  kit:[
-    ['Dosta','13 yaşlı gəncin Azərbaycan bölgələrinə iş, bacarıq və mənzil gətirmək planını tapdım. Oxumaq 2 dəqiqə, sorğu 2 dəqiqə çəkir:'],
-    ['Müəllim və ya valideynə','Azərbaycan bölgələrinin inkişafı üzrə bu gənclər təklifinə baxa bilərsinizmi? Rəsmi əməkhaqqı məlumatları və 12 aylıq pilot planı var:'],
-    ['Sahibkara','Bir gənc təcrübə və mentorluq imkanı olan regional mərkəz hazırlayır. Şirkətiniz tərəfdaş olmaq istəyərmi?']
-  ],
-  found:'Təsisçi tərəfdarlar icazələri ilə burada qeyd olunacaq. İlk sıralarda olun.',
-  sv:{
-    q:['Hansı bölgədə yaşayırsınız və ya daha yaxşı tanıyırsınız?','Bölgənizdəki imkanlardan nə dərəcədə razısınız?','Nədən başlanmalıdır?','Orada hansı sahələr inkişaf edə bilər? (bir və ya bir neçəsini seçin)','İş, təhsil və biznes dəstəyi olan mərkəz faydalı olardımı?','Bölgəniz üçün ən yaxşı ideyanız nədir?','Mən'],
-    regions:['Bakı','Şəmkir','Göyçay','Zaqatala','Lənkəran','Başqa bölgə'],
-    sat:['Heç razı deyiləm','Çox razıyam'],
-    prio:['İş yerləri','Təhsil və bacarıqlar','Əlverişli mənzil','Nəqliyyat','İctimai məkanlar','İnternet və rəqəmsal xidmətlər'],
-    ind:['Kənd təsərrüfatı və qida','Turizm','Texnologiya','Texniki peşələr','Logistika','Yaşıl enerji'],
-    yn:['Bəli','Ola bilsin','Xeyr'],who:['Şagird','Gənc əməkdaş','Valideyn','Müəllim','Digər'],
-    send:'Cavablarımı Gmail ilə göndər',
-    need:'Zəhmət olmasa ilk üç suala cavab verin.',
-    ok:'Sorğu cavabları adnankhalidov25@gmail.com ünvanı üçün Gmail-də hazırlandı. İndi üç dostunuzla paylaşın.',
-    err:'Göndərmək mümkün olmadı. Lütfən sonra yenidən cəhd edin.',
-    anon:'Anonimdir: adınızı heç vaxt soruşmuruq.'
-  },
-  hint:'Təqdimat rejimi: bölmələr arasında keçid üçün ← →, çıxmaq üçün Esc basın.',
-  ver:'Versiya 1.0 · Dekabr 2026 · Rəqəmlər rəsmi statistikaya əsaslanır və yekun dərcdən əvvəl yenidən yoxlanılacaq.',
-  bf:[
-    ['Problem','Bir çox bölgədə əməkhaqqı və imkanlar Bakının təxminən yarısı səviyyəsindədir.'],
-    ['Dəlillər','2024 istinad məlumatları: ayda 622 AZN ilə 1,269 AZN fərqi və Göyçayda 8.4% işsizlik.'],
-    ['İdeya','Regional İmkan Mərkəzi: mövcud şəhərdə iş, bacarıq, mənzil və xidmətlər.'],
-    ['Sınaq','Dəlillə seçilmiş bir şəhərdə 100–150 gənclə 12 aylıq pilot.'],
-    ['Müraciət','Qısa görüş, regional məlumat və məsləhət, mövcud ictimai binanın tapılması.']
-  ],
-  askH:'Nə xahiş edirəm',
-  ask:[
-    ['Qısa görüş','Təklifi təqdim etmək və rəy almaq üçün vaxt.'],
-    ['Yerli məlumat və məsləhət','Əmək bazarı, bacarıq və gənclərin ehtiyacları üzrə istiqamət.'],
-    ['Mövcud məkan','Pilot üçün yararlı binanın müəyyənləşdirilməsinə kömək.']
-  ]
-}
-};
-
-let lang = localStorage.getItem('bb_lang') || 'en';
-let pTab = 0, jKey = 'Aysel', rKey = 'Shamkir', tIdx = 0, s3Idx = 0, rlIdx = 0;
-let weights = [.3, .25, .2, .15, .1];
-const rScores = Object.fromEntries(Object.entries(REG).map(([k,v]) => [k, [...v.scores]]));
-let leafletMap = null, markers = {};
-
-const t = () => TX[lang] || TX.en;
-const hint = msg => {
-  const el = $('#hint');
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(hint._t);
-  hint._t = setTimeout(() => el.classList.remove('show'), 3200);
-};
-
-function openGmail(subject, body){
-  const url = `https://mail.google.com/mail/?view=cm&fs=1&to=adnankhalidov25@gmail.com&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  window.open(url, '_blank', 'noopener');
-}
-
-function renderChrome(){
-  const d = t();
-  document.documentElement.lang = lang;
-  document.title = d.title;
-  $$('[data-t]').forEach(el => {
-    const parts = el.dataset.t.split('.');
-    let val = d;
-    for(const p of parts) val = val?.[p];
-    if(typeof val === 'string') el.textContent = val;
-  });
-  $$('.sw button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === lang)));
-  const ids = ['problem','gap','hub','region','pilot','money','help','survey','get'];
-  $('#links').innerHTML = d.nav.map((label, i) => `<a href="#${ids[i]}" data-nav="${ids[i]}">${label}</a>`).join('');
-  d.cities.forEach((c, i) => { const el = $('#c'+i); if(el) el.textContent = c; });
-  $('#sum').innerHTML = d.sum.map(([k,v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('');
-  $$('.sh').forEach(sh => {
-    const h = d.h[sh.dataset.h];
-    if(h) sh.innerHTML = `<div class="num">${sh.dataset.n}</div><div><p class="kick">${h[0]}</p><h2>${h[1]}</h2><p class="lead">${h[2]}</p></div>`;
-  });
-}
-
-function renderBrief(){
-  const d = t();
-  const targets = ['#problem','#gap','#hub','#pilot','#get'];
-  $('#bf').innerHTML = d.bf.map(([k,v], i) =>
-    `<a class="cell bf" href="${targets[i]}"><span class="kick">${k}</span><p>${v}</p><span class="more">→</span></a>`
-  ).join('');
-}
-
-function renderProblem(){
-  const d = t();
-  const cols = ['var(--acc)','var(--green)','var(--red)','var(--acc)'];
-  $('#pc').innerHTML = d.pc.map(([h,p], i) =>
-    `<div class="cell st" style="--c:${cols[i]}"><p class="kick">0${i+1}</p><h3>${h}</h3><p>${p}</p></div>`
-  ).join('');
-}
-
-function renderGap(tab = 0){
-  const d = t();
-  $('#gk').innerHTML = d.gk.map(([b,s]) => `<div class="stat"><b>${b}</b><small>${s}</small></div>`).join('');
-  $('#gt').innerHTML = d.gt.map((lbl, i) =>
-    `<button aria-pressed="${i===tab}" data-gt="${i}">${lbl}</button>`
-  ).join('');
-  const maxW = Math.max(...WAGES.map(x => x[1]));
-  const rows = WAGES.filter(([name, w, cls]) => {
-    if(tab === 1) return cls === 'c' || name === 'Baku';
-    return true;
-  });
-  $('#gapc').innerHTML = rows.map(([name, w, cls]) => {
-    const pct = Math.round((w / maxW) * 100);
-    const valText = tab === 2 && name !== 'Baku' ? `${w} (${Math.round((w/1269)*100)}%)` : `${w}`;
-    const badge = cls === 'c' ? ` <em>● ${lang==='az'?'Namizəd':'Candidate'}</em>` : '';
-    return `<div class="gb ${cls}"><span class="gl">${name}${badge}</span><div class="track"><div class="fill" style="width:${pct}%"></div></div><span>${valText}</span></div>`;
-  }).join('');
-  $('#gsrc').textContent = d.gsrc;
-  $$('#gt button').forEach(btn => btn.onclick = () => renderGap(+btn.dataset.gt));
-}
-
-function renderHub(){
-  const d = t();
-  $('#pp').innerHTML = d.parts.map((lbl, i) =>
-    `<button aria-pressed="${i===pTab}" data-pt="${i}">${lbl}</button>`
-  ).join('');
-  const [title, desc, bullets, note] = d.P[pTab];
-  $('#pillars').innerHTML = `<div class="panel"><div><h3>${title}</h3><p>${desc}</p><ul>${bullets.map(b => `<li>${b}</li>`).join('')}</ul><p class="note">${note}</p></div><div class="cell st" style="--c:var(--acc)"><p class="kick">${d.ex}</p><h3>${d.parts[pTab]}</h3><p>${note}</p></div></div>`;
-  $('#sector').innerHTML = `<h3>${d.sectorH}</h3><div class="cells">${d.sectors.map(([a,b]) => `<div class="cell"><h3>${a}</h3><p>${b}</p></div>`).join('')}</div>`;
-  $$('#pp button').forEach(btn => btn.onclick = () => { pTab = +btn.dataset.pt; renderHub(); });
-}
-
-function renderStory(){
-  const d = t();
-  const keys = Object.keys(d.J);
-  $('#who').innerHTML = keys.map(k => `<button aria-pressed="${k===jKey}" data-jk="${k}">${k}</button>`).join('');
-  const [goal, ...steps] = d.J[jKey];
-  $('#goal').textContent = goal;
-  $('#jny').innerHTML = steps.map((txt, i) =>
-    `<div class="cell"><p class="kick">${d.parts[i]}</p><p>${txt}</p></div>`
-  ).join('');
-  $$('#who button').forEach(btn => btn.onclick = () => { jKey = btn.dataset.jk; renderStory(); });
-}
-
-function renderRegion(){
-  const d = t();
-  const keys = Object.keys(REG);
-  $('#rg').innerHTML = keys.map(k => `<button aria-pressed="${k===rKey}" data-rk="${k}">${k}</button>`).join('');
-  const cur = rScores[rKey];
-  $('#crit').innerHTML = d.crit.map(([lbl, sub], i) =>
-    `<div class="crit"><div><span><strong>${lbl}</strong> <small>${sub}</small></span><strong>${cur[i]}/5</strong></div><input type="range" min="1" max="5" step="1" value="${cur[i]}" data-ci="${i}" aria-label="${lbl}"></div>`
-  ).join('');
-  const totals = keys.map(k => {
-    const sc = rScores[k];
-    const sum = sc.reduce((acc, v, i) => acc + v * weights[i], 0);
-    return { k, sum: +sum.toFixed(2), w: REG[k].w };
-  }).sort((a,b) => b.sum - a.sum);
-  const topK = totals[0].k;
-  $('#rank').innerHTML = totals.map(item =>
-    `<div class="bar ${item.k===topK?'top':''}"><span><strong>${item.k}</strong>${item.k===topK?`<br><small class="note">${d.best}</small>`:''}</span><div class="track"><div class="fill" style="width:${(item.sum/5)*100}%"></div></div><strong>${item.sum}</strong></div>`
-  ).join('');
-  $$('#rg button').forEach(btn => btn.onclick = () => {
-    rKey = btn.dataset.rk;
-    renderRegion();
-    if(leafletMap && markers[rKey]) leafletMap.panTo(REG[rKey].coords);
-  });
-  $$('#crit input[type=range]').forEach(inp => inp.oninput = () => {
-    rScores[rKey][+inp.dataset.ci] = +inp.value;
-    renderRegion();
-  });
-  Object.entries(markers).forEach(([k, mk]) => {
-    const el = mk.getElement()?.querySelector('.pin');
-    if(el) el.classList.toggle('sel', k === rKey);
-  });
-}
-
-function initLeaflet(){
-  if(!window.L || leafletMap || !$('#map')) return;
-  leafletMap = L.map('map', { scrollWheelZoom: false }).setView([40.3, 47.4], 7);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; OpenStreetMap'
-  }).addTo(leafletMap);
-  Object.entries(REG).forEach(([name, info]) => {
-    const icon = L.divIcon({
-      className: '',
-      html: `<div class="pin ${name===rKey?'sel':''}" style="--c:var(--green)"></div>`,
-      iconSize: [18, 18],
-      iconAnchor: [9, 9]
-    });
-    const mk = L.marker(info.coords, { icon }).addTo(leafletMap);
-    mk.bindTooltip(name);
-    mk.bindPopup(`<strong>${name}</strong><br>Ref. wage: ${info.w} AZN/mo`);
-    mk.on('click', () => { rKey = name; renderRegion(); });
-    markers[name] = mk;
-  });
-  const bakuIcon = L.divIcon({
-    className: '',
-    html: `<div class="pin bk"></div>`,
-    iconSize: [18, 18],
-    iconAnchor: [9, 9]
-  });
-  L.marker([40.4093, 49.8671], { icon: bakuIcon }).addTo(leafletMap)
-    .bindTooltip('Baku').bindPopup('<strong>Baku</strong><br>Ref. wage: 1,269 AZN/mo');
-}
-
-function renderAbroadPilotNextRisksMoney(){
-  const d = t();
-  $('#ac').innerHTML = d.ab.map(([c, desc]) => `<div class="cell"><h3>${c}</h3><p>${desc}</p></div>`).join('');
-  $('#tl').innerHTML = d.T.map(([tm, head], i) =>
-    `<button aria-pressed="${i===tIdx}" data-ti="${i}"><small>${tm}</small><b>${head}</b></button>`
-  ).join('');
-  $('#tlinfo').innerHTML = `<strong>${d.T[tIdx][0]} · ${d.T[tIdx][1]}</strong><p>${d.T[tIdx][2]}</p>`;
-  $$('#tl button').forEach(b => b.onclick = () => { tIdx = +b.dataset.ti; renderAbroadPilotNextRisksMoney(); });
-
-  $('#mt').innerHTML = `<thead><tr><th>Milestone</th><th>Check</th></tr></thead><tbody>${d.M.map(([m,c]) => `<tr><td><strong>${m}</strong></td><td>${c}</td></tr>`).join('')}</tbody>`;
-
-  $('#st3').innerHTML = d.S.map(([head], i) =>
-    `<button aria-pressed="${i===s3Idx}" data-s3="${i}"><b>${head}</b></button>`
-  ).join('');
-  $('#st3i').innerHTML = `<strong>${d.S[s3Idx][0]}</strong><p>${d.S[s3Idx][1]}</p>`;
-  $$('#st3 button').forEach(b => b.onclick = () => { s3Idx = +b.dataset.s3; renderAbroadPilotNextRisksMoney(); });
-
-  $('#rkc').innerHTML = d.rk.map(([r, m]) => `<div class="cell"><h3>${r}</h3><p>${m}</p></div>`).join('');
-  $('#fc').innerHTML = d.fc.map(([a, b]) => `<div class="cell"><h3>${a}</h3><p>${b}</p></div>`).join('');
-  $('#aligned').textContent = d.aligned;
-  $('#bk').innerHTML = d.bk.map(([a, b]) => `<div class="cell"><h3>${a}</h3><p>${b}</p></div>`).join('');
-  $('#wy').innerHTML = d.wy.map(([a, b]) => `<div class="cell"><h3>${a}</h3><p>${b}</p></div>`).join('');
-  const sdgCols = ['var(--acc)','var(--green)','var(--red)'];
-  $('#sdg').innerHTML = d.sdg.map(([g, desc], i) => `<div style="--c:${sdgCols[i]}"><b>${g}</b><span>${desc}</span></div>`).join('');
-  $('#ask').innerHTML = d.ask.map(([a, b]) => `<div class="cell"><h3>${a}</h3><p>${b}</p></div>`).join('');
-}
-
-function renderHelpSurveyForm(){
-  const d = t();
-  $('#rl').innerHTML = d.roles.map((r, i) => `<button aria-pressed="${i===rlIdx}" data-rl="${i}">${r}</button>`).join('');
-  const rItems = d.rl[rlIdx] || d.rl[0];
-  $('#rlp').innerHTML = `<div class="cells">${rItems.map((txt, i) =>
-    `<div class="cell"><p class="kick">${d.rlL[i]}</p><p>${txt}</p></div>`
-  ).join('')}</div><div class="row"><button class="btn" id="roleAsk">${d.rlB}</button></div>`;
-  $$('#rl button').forEach(b => b.onclick = () => { rlIdx = +b.dataset.rl; renderHelpSurveyForm(); });
-  $('#roleAsk').onclick = () => {
-    $('#role').value = d.roles[rlIdx];
-    $('#msg').focus();
-    $('#join').scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const savedChk = JSON.parse(localStorage.getItem('bb_chk') || '[]');
-  $('#chk').innerHTML = d.chk.map((label, i) => {
-    const done = savedChk.includes(i);
-    return `<label class="ck ${done?'d':''}"><input type="checkbox" data-ci="${i}" ${done?'checked':''}><span>${label}</span></label>`;
-  }).join('') + `<p class="note" id="chkStatus" style="margin-top:10px">${savedChk.length===5 ? d.chkOk : d.chkP(savedChk.length)}</p>`;
-  $$('#chk input').forEach(inp => inp.onchange = () => {
-    const list = $$('#chk input').filter(x => x.checked).map(x => +x.dataset.ci);
-    localStorage.setItem('bb_chk', JSON.stringify(list));
-    renderHelpSurveyForm();
-  });
-
-  $('#kit').innerHTML = d.kit.map(([lbl, txt], i) =>
-    `<div class="cell"><h3>${lbl}</h3><p>${txt}</p><button class="btn o kb" data-ki="${i}">${d.kitC}</button></div>`
-  ).join('');
-  $$('#kit .kb').forEach(btn => btn.onclick = () => {
-    const text = `${d.kit[+btn.dataset.ki][1]} ${location.href}`;
-    navigator.clipboard?.writeText(text);
-    btn.textContent = d.kitD;
-    setTimeout(() => btn.textContent = d.kitC, 1500);
-  });
-
-  const s = d.sv;
-  $('#sv').innerHTML = `
-    <label>${s.q[0]}</label><select name="reg"><option value="">—</option>${s.regions.map(r => `<option>${r}</option>`).join('')}</select>
-    <label>${s.q[1]} (${s.sat[0]} 1–5 ${s.sat[1]})</label>
-    <div class="sc">${[1,2,3,4,5].map(n => `<label><input type="radio" name="sat" value="${n}"> ${n}</label>`).join('')}</div>
-    <label>${s.q[2]}</label><select name="prio"><option value="">—</option>${s.prio.map(p => `<option>${p}</option>`).join('')}</select>
-    <label>${s.q[3]}</label><div class="ch">${s.ind.map(x => `<label><input type="checkbox" name="ind" value="${x}"> ${x}</label>`).join('')}</div>
-    <label>${s.q[4]}</label><div class="sc">${s.yn.map(x => `<label><input type="radio" name="yn" value="${x}"> ${x}</label>`).join('')}</div>
-    <label>${s.q[5]}</label><textarea name="idea" rows="3"></textarea>
-    <label>${s.q[6]}</label><select name="who">${s.who.map(w => `<option>${w}</option>`).join('')}</select>
-    <p class="note">${s.anon}</p>
-    <div class="row"><button class="btn" type="submit">${s.send}</button></div>
-  `;
-  $('#sv').onsubmit = e => {
-    e.preventDefault();
-    const fd = new FormData(e.target);
-    const reg = fd.get('reg'), sat = fd.get('sat'), prio = fd.get('prio');
-    if(!reg || !sat || !prio){ $('#svs').textContent = s.need; return; }
-    const ind = fd.getAll('ind').join(', ') || 'None';
-    const body = [
-      `Region: ${reg}`,
-      `Satisfaction (1-5): ${sat}`,
-      `Top priority: ${prio}`,
-      `Industries: ${ind}`,
-      `Hub useful: ${fd.get('yn') || '—'}`,
-      `Idea: ${fd.get('idea') || '—'}`,
-      `Respondent: ${fd.get('who')}`
-    ].join('\n');
-    openGmail('Beyond Baku — Youth Survey Response', body);
-    $('#svs').textContent = s.ok;
-  };
-
-  $('#role').innerHTML = d.roles.map(r => `<option>${r}</option>`).join('');
-  $('#msg').placeholder = d.ph;
-  $('#join').onsubmit = e => {
-    e.preventDefault();
-    if(e.target._honey.value) return;
-    const nm = $('#nm').value.trim(), rl = $('#role').value, msg = $('#msg').value.trim();
-    if(!nm && !msg){ $('#fs').textContent = d.err; return; }
-    openGmail(`Beyond Baku — ${rl} (${nm || 'Supporter'})`, `Name: ${nm || 'Anonymous'}\nRole: ${rl}\n\n${msg}`);
-    $('#fs').textContent = d.ok;
-  };
-}
-
-function renderAll(){
-  renderChrome();
-  renderBrief();
-  renderProblem();
-  renderGap();
-  renderHub();
-  renderStory();
-  renderRegion();
-  renderAbroadPilotNextRisksMoney();
-  renderHelpSurveyForm();
-  initLeaflet();
-}
-
-$$('.sw button').forEach(b => b.onclick = () => {
-  lang = b.dataset.l;
-  localStorage.setItem('bb_lang', lang);
-  renderAll();
-});
-
-const themeBtn = $('#theme');
-const savedTheme = localStorage.getItem('bb_theme');
-if(savedTheme) document.documentElement.dataset.theme = savedTheme;
-themeBtn.onclick = () => {
-  const cur = document.documentElement.dataset.theme;
-  const next = cur === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = next;
-  localStorage.setItem('bb_theme', next);
-};
-
-$('#pm').onclick = function(){
-  const on = document.documentElement.classList.toggle('pres');
-  this.setAttribute('aria-pressed', String(on));
-  if(on) hint(t().hint);
-};
-
-$('#sh').onclick = () => navigator.share?.({ title: document.title, url: location.href }).catch(() => {});
-$('#cp').onclick = function(){ navigator.clipboard?.writeText(location.href); this.textContent = t().copied; setTimeout(() => this.textContent = t().copy, 1500); };
-$('#pr').onclick = () => window.print();
-const shareText = encodeURIComponent('Beyond Baku — Building Opportunities Across Azerbaijan: ');
-$('#wa').href = `https://wa.me/?text=${shareText}${encodeURIComponent(location.href)}`;
-$('#tg').href = `https://t.me/share/url?url=${encodeURIComponent(location.href)}&text=${shareText}`;
-
-window.addEventListener('DOMContentLoaded', () => {
-  renderAll();
-  if(window.QRCode && /^https?:/.test(location.href)){
-    new QRCode($('#qr'), { text: location.href, width: 112, height: 112 });
-  } else {
-    $('#qr').textContent = t().qrW;
-  }
-  $$('.stat b[data-n]').forEach(el => { el.textContent = el.dataset.n; });
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(en => { if(en.isIntersecting) en.target.classList.add('in'); });
-  }, { threshold: 0.08 });
-  $$('section').forEach(s => { s.classList.add('rv'); obs.observe(s); });
-  window.addEventListener('scroll', () => {
-    const h = document.documentElement.scrollHeight - window.innerHeight;
-    $('#prog').style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
-  }, { passive: true });
-});
+en:{title:'Beyond Baku: Building Opportunities Across Azerbaijan',nav:['Problem','The gap','Idea','Where','Pilot','Funding','Help','Survey','Join'],
+kick:'A 13-year-old’s plan for Azerbaijan’s regions',lead:'Baku’s average wage is about twice that of several regions. I am 13, I will live with the result, and I have a plan to close the gap.',b1:'See the evidence',b2:'Get involved',
+cities:['Shamkir','Zagatala','Goychay','Lankaran','Baku'],
+sum:[['The problem','Jobs, schools, homes and services are concentrated in big cities.'],['The idea','A Regional Opportunity Hub that connects them in one town.'],['The test','A 12-month pilot with 100–150 young people.']],
+h:{problem:['The problem','Why do young people leave their regions?','Not for one reason, but for four that are linked.'],hub:['The idea','One hub, four connected parts','The Regional Opportunity Hub is a place in an existing town that brings jobs, skills, housing and services together. We do not build a new city.'],story:['In practice','A year in the hub','Three invented young people show how the four parts work together. They are examples, not real individuals.'],region:['Where to start','How we choose the first town','We score each candidate from 1 (weak) to 5 (strong) and combine the scores. Select a region and adjust the sliders.'],pilot:['The test','A 12-month pilot','A pilot is a small, low-risk trial. We test the idea in one town using existing buildings, and expand only if it works.'],money:['The cost','Who pays, and who helps?','No single group carries it. We would combine five sources and use existing buildings to keep costs low.'],gap:['The evidence','Baku pays about twice what many regions pay','Average monthly wage by economic region, 2024. Our candidate regions are highlighted.'],help:['Join in','Everyone can help','Pick who you are. We will show you the easiest first step.'],survey:['Your voice','Take the 2-minute youth survey','No name needed. Your answers help decide what the hub offers first.'],budget:['Realistic numbers','What would the pilot cost?','Change any amount and watch the total. Every figure is an estimate to be checked against local quotes.'],brief:['The brief','The whole proposal in one minute','Five points. Select any card to read the details.'],next:['The path ahead','From one town to a national model','Each stage begins only if the one before it works.'],risks:['Honest planning','Risks and how we manage them','A good plan says what could go wrong.'],abroad:['Lessons','What we can learn from abroad','We study two countries and adapt only what fits Azerbaijan. Details will be verified against credible sources.'],get:['Join us','Help make it real','A pilot needs students, teachers, employers and officials. Share this page or tell us how you can help.']},
+pc:[['Few local jobs','Fewer career paths and weak links between schools and employers.'],['Limited skills training','Restricted access to training, modern facilities and internships.'],['Housing','Affordable, suitable housing is needed to start an independent life.'],['Services','Transport, internet, healthcare and public spaces shape daily life.']],
+help:'Fixing only one of these is not enough. A new job does not help if there is nowhere to live, so the Hub addresses them together.',
+parts:['Jobs','Skills','Housing','Daily life'],ex:'Example',
+P:[['Jobs and business','A centre that helps young people start careers and companies locally.',['Mentoring for young entrepreneurs','Internships and apprenticeships with local employers','Shared workspace for small firms and remote workers'],'Suited to farming and food, tourism, IT, logistics or clean energy, depending on the town.'],
+['Skills and learning','Short, practical courses matched to the jobs that exist nearby.',['Digital, business and tourism training','Technical courses built with local employers','Online learning for those who live far away'],'A course runs only if local employers say they need those skills.'],
+['Affordable housing','A place to live near work and study.',['Study how many young people need rentals','Test one small housing model first','Work with public and private partners'],'Housing is studied during the pilot before anything is built.'],
+['Daily life','Everyday services that make a town a good place to stay.',['Transport to nearby villages','Parks, sport and public spaces','Better internet and access for people with disabilities'],'Small improvements, planned together with young people.']],
+J:{Aysel:['Aysel, 19, Zagatala: wants a career in tourism.','Meets two guesthouse and tour employers at a careers day and lands an internship.','Takes a short course in hospitality, languages and customer service.','The housing study shows demand for rentals near her work, so she can plan to stay.','Better village transport and a public space make town life easier.'],
+Elvin:['Elvin, 21, Goychay: wants to start a food business.','A mentor helps turn his food-processing idea into a business plan.','Courses in finance, marketing and modern farming fill the gaps.','Shared workspace and housing advice help him stay near the family farm.','Reliable internet lets him sell beyond his district.'],
+Nigar:['Nigar, 18, Shamkir: wants to work in IT without moving.','The hub connects her with employers hiring junior and remote digital staff.','A digital skills course covers coding basics, data and CV writing.','Rental findings feed a future housing plan for young professionals.','Good internet and an accessible public space support remote work.']},
+crit:[['Local needs','How much help is needed?'],['Job potential','Can it support lasting jobs?'],['Data','Is reliable data available?'],['Feasibility','Can we run a pilot there?'],['Access','Can we reach local groups?']],
+rnote:'Local-needs scores come from official wage data. The other scores are team estimates that we will refine with research.',rankT:'Overall score (out of 5)',rankN:'Weights: needs 30%, jobs 25%, data 20%, feasibility 15%, access 10%.',best:'Best fit so far',
+st:['young people (up to)','finish a skills course','entrepreneurs mentored','local employers involved'],tlH:'What happens, step by step',
+T:[['Months 1–2','Research','Choose the town, collect data, survey young people and interview experts.'],['Months 3–4','Design','Shape the hub, find partners, draft the budget and set targets.'],['Months 5–6','Prepare','Find an existing building, set up courses and sign partners.'],['Months 7–10','Run','Hold workshops, training, mentoring and career events.'],['Months 11–12','Review','Check results, feedback and costs, then decide whether to expand.']],
+note5:'Targets are proposals, not predictions. Housing is studied during the pilot, not built.',
+fc:[['Public sector','Facilities, coordination and regional infrastructure.'],['Businesses','Mentors, internships, equipment and investment.'],['Schools and universities','Training rooms, teachers and courses.'],['Development partners','Technical assistance, research and support.'],['Grants','Seed funding won through project competitions.']],
+note6:'Any budget figures will be student estimates to be verified, not official quotations.',sdgH:'The global goals behind it',sdg:[['Goal 8','Decent work and economic growth'],['Goal 10','Reduced inequalities'],['Goal 11','Sustainable cities and communities']],
+share:'Share',copy:'Copy link',copied:'Link copied',qrN:'Scan to open this page:',qrW:'The QR code appears once the site is online.',teamH:'Team',teamR:'Founder and policy coordinator, age 13',
+fname:'Your name',fyou:'You are a',roles:['Student','Teacher','Parent or family','Business owner','Public official','Funder or partner','Other'],fmsg:'Your message',ph:'How can you help, or what would you change?',send:'Send message',sending:'Sending…',ok:'Thank you. Your message has been sent.',err:'Sorry, it could not be sent. Please email us directly:',
+slogan:'Strong regions. Sustainable communities. Greater opportunities.',contact:'Contact',pm:'Present',tcB:'Show on map',tcR:'Top pick',skip:'Skip to content',cas:'Caspian Sea',mapAria:'Map of Azerbaijan showing Baku and the four candidate regions. Select a region to see it in the scorecard.',
+bdL:['Hub coordinator (12 months)','Instructors for four skills courses','Mentoring and start-up prizes','Equipment, internet and materials','Outreach, survey and events','Evaluation and public report'],bdP:'Participants',bdC:'Contingency (10%)',bdT:'Estimated total',bdU:'about US$ (at 1.7 AZN per dollar)',bdE:'Cost per participant',bdA:'AZN',
+bdN:'Illustrative estimate. It assumes an existing public building is provided free of charge. Replace every amount with local quotes before any funding request. For scale: in 2024 the average monthly wage was 622 AZN in Shaki-Zagatala and 1,269 AZN in Baku.',b3:'Take the survey',rlL:['In 5 minutes','This month','Long term'],rlB:'Tell us how you can help',
+rl:[['Student','Take the 2-minute survey and share it with five friends.','Run a short survey at your school, or start a Beyond Baku club.','Help collect stories and photos from your region.'],['Teacher','Read the proposal and tell us what students would need.','Invite me to present to a class or school club.','Offer a room or a teacher for a skills course.'],['Parent or family','Share the page with someone who works in your region.','Tell us what young people in your area lack.','Introduce us to a local employer or a school director.'],['Business owner','Tell us which skills you struggle to find locally.','Offer one internship, or a mentor for a young entrepreneur.','Become a named employer partner in the pilot.'],['Public official','A short meeting to review the proposal.','Share regional data and point us to existing programmes.','Help us find an existing public building for the pilot.'],['Funder or partner','Read the evidence and the risks, then ask us anything.','Support the 12-month pilot and its public evaluation.','Fund a research or training component.']],
+chkH:'Your first five actions',chk:['Share this page with one friend','Take the 2-minute survey','Ask a teacher or parent to read it','Tell one business owner about the idea','Send us one idea to improve it'],chkP:n=>n+' of 5 done',chkOk:'Thank you. You are now a Beyond Baku supporter. Tell a friend how it felt!',
+kitH:'Copy, paste, share',kitC:'Copy',kitD:'Copied',kit:[['To a friend','I found a plan by a 13-year-old to bring jobs, skills and housing to Azerbaijan’s regions. It takes 2 minutes to read and 2 minutes for the survey:'],['To a teacher or parent','Could you look at this youth proposal for regional development in Azerbaijan? It uses official wage data and a 12-month pilot plan:'],['To a business owner','A young person is designing a regional hub with internships and mentoring. Would your company like to be a partner?']],
+found:'Founding supporters will be listed here, with their permission. Be one of the first.',
+sv:{q:['Which region do you live in or know best?','How satisfied are you with the opportunities in your region?','What should come first?','Which industries could grow there? (choose any)','Would a hub with jobs, learning and business support be useful?','What is your best idea for your region?','I am a'],regions:['Baku','Shamkir','Goychay','Zagatala','Lankaran','Another region'],sat:['Not at all','Very'],prio:['Jobs','Education and skills','Affordable housing','Transport','Public spaces','Internet and digital services'],ind:['Agriculture and food','Tourism','Technology','Technical trades','Logistics','Clean energy'],yn:['Yes','Maybe','No'],who:['Student','Young worker','Parent','Teacher','Other'],send:'Send my answers',need:'Please answer the first three questions.',ok:'Thank you! Your answers were sent. Now share the survey with three friends.',err:'Sorry, it could not be sent. Please try again later.',anon:'Anonymous: we never ask for your name.'},hint:'Presentation mode: use ← → to move between sections, Esc to exit.',ver:'Version 1.0 · December 2026 · Figures come from official statistics and will be re-verified before final publication.',
+bf:[['The problem','Wages and opportunities in several regions are about half of Baku’s, so regional towns can be less attractive to young people.'],['The evidence','Official 2024 data: 622 vs 1,269 manat a month, and 8.4% unemployment in Goychay district.'],['The idea','A Regional Opportunity Hub: jobs, skills, housing and services in one existing town.'],['The test','A 12-month pilot with 100–150 young people in one town chosen by evidence.'],['The ask','A short meeting, regional data and advice, and help finding an existing public building.']],
+askH:'What I am asking for',ask:[['A short meeting','Time to present the proposal and hear what is missing.'],['Data and advice','Regional statistics, and guidance on which existing programmes to build on.'],['A place to start','Help finding an existing public building in the pilot town.']],
+stg:[['Stage 1','Prove it','Run the 12-month pilot in one town and publish an honest evaluation of costs and results.'],['Stage 2','Refine and repeat','If the results are good, adapt the model to a second region, such as Zagatala or Lankaran, using the lessons learned.'],['Stage 3','Share the model','Offer a tested guide to ministries so other regions can use what worked.']],
+rk:[['Money runs out','Start small, use existing buildings and share costs between public, private and school partners.'],['Too many moving parts','One coordinator, one shared plan and a clear list of who does what.'],['Overlap with existing programmes','Review current government programmes first to find gaps and build on them.'],['It does not work','Measure results, publish them honestly, adjust, and do not expand until the evidence is there.']],
+mH:'How we will measure success',mHd:['Indicator','Pilot target','How it is measured'],M:[['Youth participation','100–150','Registration records'],['Skills training','80+ complete one programme','Attendance and completion records'],['Career mentorship','50+ receive career support','Programme records'],['Business support','15+ aspiring entrepreneurs mentored','Mentorship records'],['Employer partnerships','5+ businesses or employers','Partnership records'],['Participant satisfaction','80%+ positive feedback','Anonymous survey'],['Regional assessment','One report completed and published','Published report']],gtop:'The four lowest-paid economic regions are Central Aran, Shaki-Zagatala, Mil-Mughan and Lankaran-Astara. Three of them contain our candidate towns.',recT:'Recommended pilot town',recR:'Runner-up',rec:['regional wage 722 AZN (57% of Baku), so lower need by this measure','regional wage 622 AZN (49% of Baku), with tourism and agriculture potential','lowest regional wage of the four (621 AZN, 49% of Baku) and 8.4% unemployment in the district','regional wage 635 AZN (50% of Baku), with agriculture and tourism potential'],why:'I am 13. I cannot vote or sign a contract yet, but I can read the numbers, ask questions and build a plan. I am asking adults to help me test it.',
+gapN:['Baku city','Absheron-Khizi','Nakhchivan','Shirvan-Salyan','Ganja-Dashkasan','East Zangezur','Gazakh-Tovuz','Guba-Khachmaz','Mountainous Shirvan','Karabakh','Lankaran-Astara','Mil-Mughan','Shaki-Zagatala','Central Aran'],gtog:['AZN per month','% of Baku'],
+gk:[['2×','Baku’s average wage compared with Shaki-Zagatala: 1,269 vs 622 manat a month (2024).'],['8.4%','Unemployment in Goychay district in 2024, against 5.3% for the whole country.'],['+2.9%','Growth of the non-oil-and-gas economy in Jan–Oct 2026, while oil-and-gas output fell 0.9%.'],['22.6%','Share of Azerbaijan’s 10.26 million people who are young (14–29): about 2.3 million, the generation this plan is for.']],
+gnow:'Why now: growth is coming from outside oil and gas. Regional hubs help spread that growth to young people everywhere.',gsrc:`Sources: State Statistical Committee of Azerbaijan, as summarised in the <a href="https://cdn.abb-bank.az/Statistical_Overview_of_the_Labor_Market_in_Azerbaijan_62e1bf44c8.pdf" target="_blank" rel="noopener">IBA labour market overview</a> (Dec 2025), and its <a href="https://www.stat.gov.az/news/macroeconomy.php?lang=en&amp;page=1" target="_blank" rel="noopener">monthly macroeconomic indicators</a> (Jan–Oct 2026). Wages describe whole economic regions, not single towns. We will re-check every figure against the original release before final publication. Youth share and population: <a href="https://www.stat.gov.az/source/demoqraphy/ay/?lang=en" target="_blank" rel="noopener">State Statistical Committee, Youth of Azerbaijan 2026</a>; <a href="https://report.az/en/domestic-politics/azerbaijan-population-reaches-10-26-million" target="_blank" rel="noopener">population on 1 January 2026</a>.`,
+mapW:'Regional average wage, 2024',mapB:p=>p+'% of Baku',mapU:'District unemployment, 2024',align:`Azerbaijan already runs State Programs for regional socio-economic development, which the <a href="https://economy.gov.az/en/page/regionlarin-inkisafi/strateji-senedler/naxcivan-muxtar-respublikasinin-sosial-iqtisadi-inkisafina-dair-2023-2027-ci" target="_blank" rel="noopener">Ministry of Economy</a> lists. Our pilot is designed to complement them, not to replace them.`,
+bkH:'What a backer receives',bk:[['Real results','100–150 young people trained, mentored or placed in internships within 12 months.'],['Proof, not promises','A published evaluation of costs, results and lessons.'],['Low risk','Existing buildings, a small start and a decision point before any expansion.'],['A model others can copy','A plan that can be adapted to other regions if it works.']],
+wyH:'Four ways to back us',wy:[['Ministries and agencies','Host the pilot, share regional data and advise on existing programmes.'],['Businesses','Offer internships, mentors, equipment or a first project for young entrepreneurs.'],['Schools and universities','Share rooms, teachers and course materials.'],['Funders and partners','Support the 12-month pilot and its public evaluation.']],mapN:'Select a region on the map or in the list. Dashed lines show the link to Baku.',mapS:'Score',mapErr:'The map could not load. Check your internet connection.',foc:['Employment, agricultural development, infrastructure and education','Tourism, local economic development and infrastructure','Agribusiness, regional entrepreneurship and professional skills','Agriculture, tourism, local employment and regional services'],pdf:'Save as PDF',adl:'Our approach',
+sx:['The hub adapts to each town','Pick a local sector to see how the four parts change. These are sectors to investigate, not claims that each suits every region.'],sxl:['Opportunities','Skills taught','Likely partners'],
+S:[['Agribusiness','Food processing, packaging and agricultural technology','Modern farming, processing and business operations','Farm cooperatives, processors, logistics firms'],['Tourism','Hospitality, guided tours, cultural and eco-tourism','Hospitality, languages and customer service','Guesthouses, tour operators, cultural sites'],['Technology','Digital services, remote work and IT support','Programming basics, digital tools and data literacy','IT firms, remote employers, public digital services'],['Technical trades','Local production and equipment maintenance','Equipment maintenance and practical technical skills','Workshops, manufacturers, utilities'],['Logistics','Warehousing, transport services and regional trade','Supply-chain basics, transport and business operations','Transport firms, warehouses, regional traders'],['Clean energy','Maintenance, installation and energy services','Technical training in installation and maintenance','Energy companies, installers, municipalities']],
+ab:[['South Korea','Regional centres','How new regional centres attract institutions and jobs, and the role of transport and urban infrastructure.','Strengthen selected regional towns.'],['Germany','Vocational education','Cooperation between schools and employers, apprenticeships and practical training.','Regional skills centres linked to local employers.'],['Azerbaijan','Our evidence','A youth survey, expert interviews and official statistics will shape every decision.','Verify every claim against credible sources.']]},
+az:{title:'Beyond Baku: Azərbaycanda imkanlar yaradırıq',nav:['Problem','Fərq','İdeya','Harada','Pilot','Maliyyə','Kömək','Sorğu','Qoşul'],
+kick:'13 yaşlı gəncin Azərbaycan regionları üçün planı',lead:'Bakıda orta əmək haqqı bəzi regionlardakından təxminən iki dəfə yüksəkdir. Mən 13 yaşındayam, nəticələrlə mən yaşayacağam və bu fərqi azaltmaq üçün planım var.',b1:'Sübutlara bax',b2:'Qoşul',
+cities:['Şəmkir','Zaqatala','Göyçay','Lənkəran','Bakı'],
+sum:[['Problem','İş yerləri, təhsil, mənzil və xidmətlər böyük şəhərlərdə cəmlənib.'],['İdeya','Bunları bir şəhərdə birləşdirən Regional İmkanlar Mərkəzi.'],['Sınaq','100–150 gənclə 12 aylıq pilot layihə.']],
+h:{problem:['Problem','Gənclər niyə bölgələrini tərk edir?','Bir səbəbdən deyil, bir-biri ilə bağlı dörd səbəbdən.'],hub:['İdeya','Bir mərkəz, dörd bağlı hissə','Regional İmkanlar Mərkəzi mövcud şəhərdə iş, bacarıq, mənzil və xidmətləri bir araya gətirən məkandır. Biz yeni şəhər qurmuruq.'],story:['Praktikada','Mərkəzdə bir il','Üç uydurma gənc dörd hissənin birgə necə işlədiyini göstərir. Bunlar nümunədir, real şəxslər deyil.'],region:['Haradan başlamalı','İlk şəhəri necə seçirik','Hər namizədi 1-dən (zəif) 5-ə (güclü) qədər qiymətləndirib balları birləşdiririk. Region seçin və sürüşdürücüləri tənzimləyin.'],pilot:['Sınaq','12 aylıq pilot layihə','Pilot kiçik və aşağı riskli sınaqdır. İdeyanı mövcud binalardan istifadə edərək bir şəhərdə yoxlayırıq və yalnız uğurlu olarsa genişləndiririk.'],money:['Xərc','Kim maliyyələşdirir, kim dəstək verir?','Yükü tək bir tərəf daşımır. Beş mənbəni birləşdirər və xərcləri azaltmaq üçün mövcud binalardan istifadə edərik.'],gap:['Sübut','Bakıda əmək haqqı bir çox regionlardakından təxminən iki dəfə yüksəkdir','İqtisadi rayonlar üzrə orta aylıq əmək haqqı, 2024. Namizəd regionlarımız vurğulanıb.'],help:['Qoşulun','Hər kəs kömək edə bilər','Kim olduğunuzu seçin. Ən asan ilk addımı göstərək.'],survey:['Sizin səsiniz','2 dəqiqəlik gənclər sorğusunda iştirak edin','Ad lazım deyil. Cavablarınız mərkəzin ilk növbədə nə təklif edəcəyini müəyyən etməyə kömək edir.'],budget:['Real rəqəmlər','Pilot nəyə başa gələr?','İstənilən məbləği dəyişin və yekun məbləğə baxın. Hər rəqəm yerli qiymət təklifləri ilə yoxlanılmalı təxmindir.'],brief:['Xülasə','Bütün təklif bir dəqiqəyə','Beş məqam. Təfərrüat üçün istənilən kartı seçin.'],next:['Qarşıdakı yol','Bir şəhərdən milli modelə','Hər mərhələ yalnız əvvəlkisi uğurlu olarsa başlayır.'],risks:['Dürüst planlaşdırma','Risklər və onları necə idarə edirik','Yaxşı plan nəyin səhv gedə biləcəyini də deyir.'],abroad:['Dərslər','Xaricdən nə öyrənə bilərik','İki ölkəni öyrənir və yalnız Azərbaycana uyğun olanı tətbiq edirik. Təfərrüatlar etibarlı mənbələrlə yoxlanılacaq.'],get:['Qoşulun','Gəlin bunu reallaşdıraq','Pilot üçün tələbələr, müəllimlər, işəgötürənlər və dövlət əməkdaşları lazımdır. Səhifəni paylaşın və ya necə kömək edə biləcəyinizi bizə yazın.']},
+pc:[['Yerli iş imkanlarının azlığı','Karyera yolları məhduddur, təhsil ilə işəgötürənlər arasında əlaqə zəifdir.'],['Peşə bacarıqlarına məhdud çıxış','Təlimlərə, müasir infrastruktura və təcrübə proqramlarına çıxış məhduddur.'],['Mənzil','Müstəqil həyata başlamaq üçün əlçatan və uyğun mənzil lazımdır.'],['Xidmətlər','Nəqliyyat, internet, səhiyyə və ictimai məkanlar gündəlik həyata təsir edir.']],
+help:'Bunlardan yalnız birini həll etmək kifayət deyil. Yaşayış yeri olmayanda yeni iş yeri kömək etmir, ona görə Mərkəz bunları birlikdə həll edir.',
+parts:['İş','Bacarıq','Mənzil','Gündəlik həyat'],ex:'Nümunə',
+P:[['İş və biznes','Gənclərə yerli səviyyədə karyera və şirkət qurmaqda kömək edən mərkəz.',['Gənc sahibkarlar üçün mentorluq','Yerli işəgötürənlərlə təcrübə və şagirdlik proqramları','Kiçik şirkətlər və uzaqdan işləyənlər üçün ortaq iş məkanı'],'Şəhərdən asılı olaraq kənd təsərrüfatı və qida, turizm, İT, logistika və ya təmiz enerji sahələrinə uyğundur.'],
+['Bacarıq və təhsil','Yaxınlıqdakı iş yerlərinə uyğun qısa və praktik kurslar.',['Rəqəmsal, biznes və turizm təlimləri','Yerli işəgötürənlərlə hazırlanan texniki kurslar','Uzaqda yaşayanlar üçün onlayn təhsil'],'Kurs yalnız yerli işəgötürənlər həmin bacarıqlara ehtiyac olduğunu bildirdikdə keçirilir.'],
+['Əlçatan mənzil','İş və təhsil yerinə yaxın yaşayış məkanı.',['Neçə gəncin kirayə mənzilə ehtiyacı olduğunu araşdırmaq','Əvvəlcə bir kiçik mənzil modelini sınamaq','Dövlət və özəl tərəfdaşlarla işləmək'],'Heç nə tikilməzdən əvvəl mənzil məsələsi pilot dövründə öyrənilir.'],
+['Gündəlik həyat','Şəhəri qalmaq üçün yaxşı yerə çevirən gündəlik xidmətlər.',['Yaxın kəndlərə nəqliyyat','Parklar, idman və ictimai məkanlar','Daha yaxşı internet və əlilliyi olan şəxslər üçün əlçatanlıq'],'Gənclərlə birgə planlaşdırılan kiçik yaxşılaşdırmalar.']],
+J:{Aysel:['Aysel, 19, Zaqatala: turizm sahəsində karyera qurmaq istəyir.','Karyera günündə iki qonaq evi və tur şirkəti ilə tanış olur və təcrübə proqramına düşür.','Qonaqpərvərlik, dillər və müştəri xidməti üzrə qısa kurs keçir.','Mənzil araşdırması iş yerinin yaxınlığında kirayə tələbatını göstərir, beləliklə qalmağı planlaşdıra bilir.','Daha yaxşı kənd nəqliyyatı və ictimai məkan şəhər həyatını asanlaşdırır.'],
+Elvin:['Elvin, 21, Göyçay: qida biznesi qurmaq istəyir.','Mentor onun qida emalı ideyasını biznes planına çevirməyə kömək edir.','Maliyyə, marketinq və müasir əkinçilik kursları boşluqları doldurur.','Ortaq iş məkanı və mənzil məsləhəti ailə təsərrüfatına yaxın qalmasına kömək edir.','Etibarlı internet ona rayonundan kənara satış etməyə imkan verir.'],
+Nigar:['Nigar, 18, Şəmkir: köçmədən İT sahəsində işləmək istəyir.','Mərkəz onu gənc və uzaqdan işləyən rəqəmsal mütəxəssis axtaran işəgötürənlərlə əlaqələndirir.','Rəqəmsal bacarıqlar kursu proqramlaşdırma əsaslarını, məlumatları və CV yazmağı əhatə edir.','Kirayə mənzil tapıntıları gənc mütəxəssislər üçün gələcək mənzil planını qidalandırır.','Yaxşı internet və əlçatan ictimai məkan uzaqdan işləməyi dəstəkləyir.']},
+crit:[['Yerli ehtiyaclar','Nə qədər dəstək lazımdır?'],['İş potensialı','Davamlı iş yerləri yarada bilərmi?'],['Məlumat','Etibarlı məlumat mövcuddurmu?'],['İcra imkanı','Orada pilot keçirə bilərikmi?'],['Əlçatanlıq','Yerli qruplarla əlaqə qura bilərikmi?']],
+rnote:'Yerli ehtiyac balları rəsmi əmək haqqı məlumatlarına əsaslanır. Digər ballar komandanın qiymətləndirməsidir və tədqiqatla dəqiqləşdiriləcək.',rankT:'Ümumi bal (5 üzərindən)',rankN:'Çəkilər: ehtiyac 30%, iş 25%, məlumat 20%, icra imkanı 15%, əlçatanlıq 10%.',best:'İndiyə qədər ən uyğun',
+st:['gənc (maksimum)','bacarıq kursunu bitirir','sahibkar mentorluq alır','cəlb olunmuş yerli işəgötürən'],tlH:'Addım-addım nə baş verir',
+T:[['1–2-ci aylar','Tədqiqat','Şəhəri seçmək, məlumat toplamaq, gənclər arasında sorğu keçirmək və ekspertlərlə müsahibə aparmaq.'],['3–4-cü aylar','Dizayn','Mərkəzin modelini hazırlamaq, tərəfdaşlar tapmaq, büdcə layihəsi və hədəflər müəyyən etmək.'],['5–6-cı aylar','Hazırlıq','Mövcud binanı seçmək, kursları qurmaq və tərəfdaşlarla razılaşmaq.'],['7–10-cu aylar','İcra','Seminarlar, təlimlər, mentorluq və karyera tədbirləri keçirmək.'],['11–12-ci aylar','Qiymətləndirmə','Nəticələri, rəyləri və xərcləri yoxlayıb genişləndirmə barədə qərar vermək.']],
+note5:'Hədəflər təklifdir, proqnoz deyil. Pilot dövründə mənzil öyrənilir, tikilmir.',
+fc:[['Dövlət sektoru','Binalar, əlaqələndirmə və regional infrastruktur.'],['Biznes','Mentorlar, təcrübə proqramları, avadanlıq və investisiya.'],['Məktəb və universitetlər','Təlim otaqları, müəllimlər və kurslar.'],['İnkişaf tərəfdaşları','Texniki yardım, tədqiqat və dəstək.'],['Qrantlar','Layihə müsabiqələri vasitəsilə qazanılan başlanğıc maliyyə.']],
+note6:'Hər hansı büdcə rəqəmləri rəsmi qiymət təklifi deyil, yoxlanılmalı tələbə hesablamaları olacaq.',sdgH:'Arxasındakı qlobal məqsədlər',sdg:[['Məqsəd 8','Layiqli iş və iqtisadi artım'],['Məqsəd 10','Bərabərsizliyin azaldılması'],['Məqsəd 11','Davamlı şəhərlər və icmalar']],
+share:'Paylaş',copy:'Linki kopyala',copied:'Link kopyalandı',qrN:'Səhifəni açmaq üçün skan edin:',qrW:'QR kod sayt onlayn olduqdan sonra görünəcək.',teamH:'Komanda',teamR:'Təsisçi və siyasət koordinatoru, 13 yaş',
+fname:'Adınız',fyou:'Siz kimsiniz',roles:['Tələbə','Müəllim','Valideyn və ya ailə üzvü','Biznes sahibi','Dövlət əməkdaşı','Maliyyəçi və ya tərəfdaş','Digər'],fmsg:'Mesajınız',ph:'Necə kömək edə bilərsiniz və ya nəyi dəyişərdiniz?',send:'Mesajı göndər',sending:'Göndərilir…',ok:'Təşəkkür edirik. Mesajınız göndərildi.',err:'Üzr istəyirik, göndərmək mümkün olmadı. Zəhmət olmasa birbaşa yazın:',
+slogan:'Güclü regionlar. Davamlı icmalar. Daha çox imkan.',contact:'Əlaqə',pm:'Təqdimat',tcB:'Xəritədə göstər',tcR:'Ən yaxşı seçim',skip:'Məzmuna keç',cas:'Xəzər dənizi',mapAria:'Bakını və dörd namizəd regionu göstərən Azərbaycan xəritəsi. Bal cədvəlində görmək üçün region seçin.',
+bdL:['Mərkəzin koordinatoru (12 ay)','Dörd bacarıq kursu üçün təlimçilər','Mentorluq və start-ap mükafatları','Avadanlıq, internet və materiallar','Təbliğat, sorğu və tədbirlər','Qiymətləndirmə və açıq hesabat'],bdP:'İştirakçılar',bdC:'Gözlənilməz xərclər (10%)',bdT:'Təxmini yekun məbləğ',bdU:'təxminən ABŞ dolları (1 dollar = 1,7 AZN)',bdE:'Bir iştirakçıya düşən xərc',bdA:'AZN',
+bdN:'İzahedici təxmindir. Mövcud ictimai binanın pulsuz verildiyi nəzərdə tutulur. Hər hansı maliyyə sorğusundan əvvəl bütün məbləğləri yerli qiymət təklifləri ilə əvəz edin. Müqayisə üçün: 2024-cü ildə orta aylıq əmək haqqı Şəki-Zaqatalada 622 AZN, Bakıda 1 269 AZN olub.',b3:'Sorğuda iştirak et',rlL:['5 dəqiqəyə','Bu ay','Uzunmüddətli'],rlB:'Necə kömək edə biləcəyinizi bizə yazın',
+rl:[['Tələbə','2 dəqiqəlik sorğunu doldurun və beş dostunuzla paylaşın.','Məktəbinizdə qısa sorğu keçirin və ya Beyond Baku klubu yaradın.','Bölgənizdən hekayələr və fotoşəkillər toplamağa kömək edin.'],['Müəllim','Təklifi oxuyun və şagirdlərə nə lazım olduğunu bizə yazın.','Məni sinfə və ya məktəb klubuna təqdimat üçün dəvət edin.','Bacarıq kursu üçün otaq və ya müəllim təklif edin.'],['Valideyn və ya ailə üzvü','Səhifəni bölgənizdə işləyən biri ilə paylaşın.','Ərazinizdə gənclərin nəyə ehtiyacı olduğunu bizə yazın.','Bizi yerli işəgötürənlə və ya məktəb direktoru ilə tanış edin.'],['Biznes sahibi','Yerli səviyyədə hansı bacarıqları tapmaqda çətinlik çəkdiyinizi bizə yazın.','Bir təcrübə yeri və ya gənc sahibkar üçün bir mentor təklif edin.','Pilotda adı çəkilən işəgötürən tərəfdaş olun.'],['Dövlət əməkdaşı','Təklifə baxmaq üçün qısa görüş.','Regional məlumatları paylaşın və bizi mövcud proqramlara yönləndirin.','Pilot üçün mövcud ictimai bina tapmaqda kömək edin.'],['Maliyyəçi və ya tərəfdaş','Sübutları və riskləri oxuyun, sonra bizdən istədiyinizi soruşun.','12 aylıq pilotu və onun açıq qiymətləndirməsini dəstəkləyin.','Tədqiqat və ya təlim komponentini maliyyələşdirin.']],
+chkH:'İlk beş addımınız',chk:['Bu səhifəni bir dostunuzla paylaşın','2 dəqiqəlik sorğunu doldurun','Müəllimdən və ya valideyndən onu oxumasını xahiş edin','Bir biznes sahibinə ideya haqqında danışın','İdeyanı yaxşılaşdırmaq üçün bizə bir fikir göndərin'],chkP:n=>'5-dən '+n+' tamamlandı',chkOk:'Təşəkkür edirik. Artıq siz Beyond Baku dəstəkçisisiniz. Hisslərinizi bir dostunuzla bölüşün!',
+kitH:'Kopyalayın, yapışdırın, paylaşın',kitC:'Kopyala',kitD:'Kopyalandı',kit:[['Dosta','13 yaşlı birinin Azərbaycan regionlarına iş, bacarıq və mənzil gətirmək üçün hazırladığı plana rast gəldim. Oxumaq 2 dəqiqə, sorğu da 2 dəqiqə çəkir:'],['Müəllim və ya valideynə','Azərbaycanda regional inkişaf üçün bu gənclər təklifinə baxa bilərsinizmi? Rəsmi əmək haqqı məlumatlarından və 12 aylıq pilot planından istifadə edir:'],['Biznes sahibinə','Bir gənc təcrübə və mentorluq təklif edən regional mərkəz hazırlayır. Şirkətiniz tərəfdaş olmaq istərdimi?']],
+found:'Təsisçi dəstəkçilər icazələri ilə burada qeyd olunacaq. İlklərdən biri olun.',
+sv:{q:['Hansı regionda yaşayırsınız və ya ən yaxşı tanıyırsınız?','Regionunuzdakı imkanlardan nə dərəcədə razısınız?','Nə birinci olmalıdır?','Orada hansı sahələr inkişaf edə bilər? (istənilən sayda seçin)','İş, təhsil və biznes dəstəyini birləşdirən mərkəz faydalı olarmı?','Regionunuz üçün ən yaxşı fikriniz nədir?','Mən'],regions:['Bakı','Şəmkir','Göyçay','Zaqatala','Lənkəran','Başqa region'],sat:['Heç razı deyiləm','Çox razıyam'],prio:['İş','Təhsil və bacarıqlar','Əlçatan mənzil','Nəqliyyat','İctimai məkanlar','İnternet və rəqəmsal xidmətlər'],ind:['Kənd təsərrüfatı və qida','Turizm','Texnologiya','Texniki peşələr','Logistika','Təmiz enerji'],yn:['Bəli','Bəlkə','Xeyr'],who:['Tələbəyəm','Gənc işçiyəm','Valideynəm','Müəlliməm','Digər'],send:'Cavablarımı göndər',need:'Zəhmət olmasa ilk üç suala cavab verin.',ok:'Təşəkkür edirik! Cavablarınız göndərildi. İndi sorğunu üç dostunuzla paylaşın.',err:'Üzr istəyirik, göndərmək mümkün olmadı. Zəhmət olmasa sonra yenidən cəhd edin.',anon:'Anonim: adınızı heç vaxt soruşmuruq.'},hint:'Təqdimat rejimi: bölmələr arasında keçid üçün ← →, çıxmaq üçün Esc.',ver:'Versiya 1.0 · Dekabr 2026 · Rəqəmlər rəsmi statistikadan götürülüb və son nəşrdən əvvəl yenidən yoxlanılacaq.',
+bf:[['Problem','Bir neçə regionda əmək haqqı və imkanlar Bakının təxminən yarısı qədərdir, buna görə regional şəhərlər gənclər üçün daha az cəlbedici ola bilər.'],['Sübut','Rəsmi 2024 məlumatı: ayda 622 manata qarşı 1 269 manat və Göyçay rayonunda 8,4% işsizlik.'],['İdeya','Regional İmkanlar Mərkəzi: bir mövcud şəhərdə iş, bacarıq, mənzil və xidmətlər.'],['Sınaq','Sübutla seçilmiş bir şəhərdə 100–150 gənclə 12 aylıq pilot.'],['Xahiş','Qısa görüş, regional məlumat və məsləhət, mövcud ictimai bina tapmaqda kömək.']],
+askH:'Mənim xahişim',ask:[['Qısa görüş','Təklifi təqdim etmək və nəyin çatışmadığını eşitmək üçün vaxt.'],['Məlumat və məsləhət','Regional statistika və hansı mövcud proqramlara əsaslanmaq barədə məsləhət.'],['Başlamaq üçün məkan','Pilot şəhərdə mövcud ictimai bina tapmaqda kömək.']],
+stg:[['Mərhələ 1','Sübut etmək','12 aylıq pilotu bir şəhərdə keçirmək və xərclər və nəticələr barədə dürüst qiymətləndirmə dərc etmək.'],['Mərhələ 2','Təkmilləşdirmək və təkrarlamaq','Nəticələr yaxşı olarsa, əldə olunan dərslərlə modeli Zaqatala və ya Lənkəran kimi ikinci regiona uyğunlaşdırmaq.'],['Mərhələ 3','Modeli bölüşmək','Digər regionlar işləyənlərdən istifadə edə bilsin deyə nazirliklərə sınaqdan keçmiş bələdçi təqdim etmək.']],
+rk:[['Pul çatmır','Kiçik başlamaq, mövcud binalardan istifadə etmək və xərcləri dövlət, özəl və təhsil tərəfdaşları arasında bölüşmək.'],['Çox sayda hərəkətli hissə','Bir koordinator, bir ümumi plan və kimin nə etdiyinin aydın siyahısı.'],['Mövcud proqramlarla üst-üstə düşmə','Boşluqları tapmaq və onların üzərində qurmaq üçün əvvəlcə cari dövlət proqramlarını nəzərdən keçirmək.'],['İşləməzsə','Nəticələri ölçmək, dürüst dərc etmək, tənzimləmək və sübut olmadan genişləndirməmək.']],
+mH:'Uğuru necə ölçəcəyik',mHd:['Göstərici','Pilot hədəfi','Necə ölçülür'],M:[['İştirakçı gənclər','100–150','Qeydiyyat qeydləri'],['Bacarıq təlimi','80+ nəfər bir proqramı tamamlayır','İştirak və tamamlama qeydləri'],['Karyera mentorluğu','50+ nəfər karyera dəstəyi alır','Proqram qeydləri'],['Biznes dəstəyi','15+ sahibkarlığa meylli gənc mentorluq alır','Mentorluq qeydləri'],['İşəgötürən tərəfdaşlıqları','5+ biznes və ya işəgötürən','Tərəfdaşlıq qeydləri'],['İştirakçı məmnunluğu','80%+ müsbət rəy','Anonim sorğu'],['Regional qiymətləndirmə','Bir hesabat tamamlanıb dərc olunur','Dərc olunmuş hesabat']],gtop:'Ən aşağı əmək haqqı olan dörd iqtisadi rayon Mərkəzi Aran, Şəki-Zaqatala, Mil-Muğan və Lənkəran-Astaradır. Onlardan üçündə namizəd şəhərlərimiz yerləşir.',recT:'Tövsiyə olunan pilot şəhər',recR:'İkinci seçim',rec:['regionun əmək haqqı 722 AZN (Bakının 57%-i), yəni bu göstəriciyə görə ehtiyac daha azdır','regionun əmək haqqı 622 AZN (Bakının 49%-i), turizm və kənd təsərrüfatı potensialı ilə','dörd region arasında ən aşağı əmək haqqı (621 AZN, Bakının 49%-i) və rayonda 8,4% işsizlik','regionun əmək haqqı 635 AZN (Bakının 50%-i), kənd təsərrüfatı və turizm potensialı ilə'],why:'Mən 13 yaşındayam. Hələ səs verə və ya müqavilə imzalaya bilmirəm, amma rəqəmləri oxuya, sual verə və plan qura bilirəm. Böyüklərdən onu sınaqdan keçirməyimə kömək etməyi xahiş edirəm.',
+gapN:['Bakı şəhəri','Abşeron-Xızı','Naxçıvan','Şirvan-Salyan','Gəncə-Daşkəsən','Şərqi Zəngəzur','Qazax-Tovuz','Quba-Xaçmaz','Dağlıq Şirvan','Qarabağ','Lənkəran-Astara','Mil-Muğan','Şəki-Zaqatala','Mərkəzi Aran'],gtog:['AZN / ay','Bakının %-i'],
+gk:[['2×','Bakıda orta əmək haqqı Şəki-Zaqatalaya nisbətən: ayda 1 269 manat, 622 manat (2024).'],['8,4%','2024-cü ildə Göyçay rayonunda işsizlik, bütün ölkə üzrə isə 5,3%.'],['+2,9%','2026-cı ilin yanvar–oktyabr aylarında qeyri-neft-qaz iqtisadiyyatının artımı, neft-qaz məhsulu isə 0,9% azalıb.'],['22,6%','Azərbaycanın 10,26 milyon əhalisinin gənclərin (14–29) payı: təxminən 2,3 milyon nəfər, bu plan məhz bu nəsil üçündür.']],
+gnow:'Niyə indi: artım neft və qazdan kənar sahələrdən gəlir. Regional mərkəzlər bu artımı hər yerdəki gənclərə çatdırmağa kömək edir.',gsrc:`Mənbələr: Azərbaycan Dövlət Statistika Komitəsi, <a href="https://cdn.abb-bank.az/Statistical_Overview_of_the_Labor_Market_in_Azerbaijan_62e1bf44c8.pdf" target="_blank" rel="noopener">IBA-nın əmək bazarı icmalında</a> (dekabr 2025) və <a href="https://www.stat.gov.az/news/macroeconomy.php?lang=az&amp;page=1" target="_blank" rel="noopener">aylıq makroiqtisadi göstəricilərində</a> (yanvar–oktyabr 2026) əks olunduğu kimi. Əmək haqqı ayrı-ayrı şəhərləri deyil, bütöv iqtisadi rayonları əks etdirir. Son nəşrdən əvvəl hər rəqəmi ilkin mənbə ilə yenidən yoxlayacağıq. Gənclərin payı və əhali: <a href="https://www.stat.gov.az/source/demoqraphy/ay/?lang=en" target="_blank" rel="noopener">Dövlət Statistika Komitəsi, “Azərbaycan gəncləri 2026”</a>; <a href="https://report.az/en/domestic-politics/azerbaijan-population-reaches-10-26-million" target="_blank" rel="noopener">1 yanvar 2026-cı il tarixinə əhali</a>.`,
+mapW:'Regionun orta əmək haqqı, 2024',mapB:p=>'Bakının '+p+'%-i',mapU:'Rayonda işsizlik, 2024',align:`Azərbaycanda artıq regionların sosial-iqtisadi inkişafına dair Dövlət Proqramları var və onları <a href="https://economy.gov.az/en/page/regionlarin-inkisafi/strateji-senedler/naxcivan-muxtar-respublikasinin-sosial-iqtisadi-inkisafina-dair-2023-2027-ci" target="_blank" rel="noopener">İqtisadiyyat Nazirliyi</a> siyahıya alıb. Pilotumuz onları əvəz etmir, tamamlayır.`,
+bkH:'Dəstəkçi nə əldə edir',bk:[['Real nəticələr','12 ay ərzində 100–150 gənc təlim, mentorluq və ya təcrübə proqramı alır.'],['Vədlər yox, sübut','Xərclərin, nəticələrin və dərslərin dərc olunmuş qiymətləndirməsi.'],['Aşağı risk','Mövcud binalar, kiçik başlanğıc və hər hansı genişlənmədən əvvəl qərar məqamı.'],['Təkrar oluna bilən model','Uğurlu olarsa, digər bölgələrə uyğunlaşdırıla bilən plan.']],
+wyH:'Bizi dəstəkləməyin dörd yolu',wy:[['Nazirliklər və qurumlar','Pilotu qəbul etmək, regional məlumatları paylaşmaq və mövcud proqramlar barədə məsləhət vermək.'],['Bizneslər','Təcrübə yerləri, mentorlar, avadanlıq və ya gənc sahibkarlar üçün ilk layihə təklif etmək.'],['Məktəb və universitetlər','Otaqları, müəllimləri və kurs materiallarını paylaşmaq.'],['Maliyyəçilər və tərəfdaşlar','12 aylıq pilotu və onun açıq qiymətləndirməsini dəstəkləmək.']],mapN:'Xəritədə və ya siyahıda region seçin. Qırıq xətlər Bakı ilə əlaqəni göstərir.',mapS:'Bal',mapErr:'Xəritə yüklənmədi. İnternet bağlantınızı yoxlayın.',foc:['Məşğulluq, kənd təsərrüfatının inkişafı, infrastruktur və təhsil','Turizm, yerli iqtisadi inkişaf və infrastruktur','Aqrobiznes, regional sahibkarlıq və peşə bacarıqları','Kənd təsərrüfatı, turizm, yerli məşğulluq və regional xidmətlər'],pdf:'PDF kimi saxla',adl:'Yanaşmamız',
+sx:['Mərkəz hər şəhərə uyğunlaşır','Yerli sahəni seçin və dörd hissənin necə dəyişdiyinə baxın. Bunlar araşdırılacaq sahələrdir, hər bölgəyə uyğun olduğunu iddia etmirik.'],sxl:['İmkanlar','Öyrədilən bacarıqlar','Ehtimal olunan tərəfdaşlar'],
+S:[['Aqrobiznes','Qida emalı, qablaşdırma və kənd təsərrüfatı texnologiyaları','Müasir əkinçilik, emal və biznes əməliyyatları','Fermer kooperativləri, emal müəssisələri, logistika şirkətləri'],['Turizm','Qonaqpərvərlik, bələdçi xidmətləri, mədəni və eko-turizm','Qonaqpərvərlik, dillər və müştəri xidməti','Qonaq evləri, tur operatorları, mədəniyyət obyektləri'],['Texnologiya','Rəqəmsal xidmətlər, uzaqdan iş və İT dəstəyi','Proqramlaşdırma əsasları, rəqəmsal alətlər və məlumat savadlılığı','İT şirkətləri, uzaqdan işə götürən təşkilatlar, dövlət rəqəmsal xidmətləri'],['Texniki peşələr','Yerli istehsal və avadanlığın texniki xidməti','Avadanlığın təmiri və praktik texniki bacarıqlar','Emalatxanalar, istehsalçılar, kommunal xidmətlər'],['Logistika','Anbar, nəqliyyat xidmətləri və regional ticarət','Təchizat zənciri əsasları, nəqliyyat və biznes əməliyyatları','Nəqliyyat şirkətləri, anbarlar, regional tacirlər'],['Təmiz enerji','Texniki xidmət, quraşdırma və enerji xidmətləri','Quraşdırma və texniki xidmət üzrə texniki təlim','Enerji şirkətləri, quraşdırıcılar, bələdiyyələr']],
+ab:[['Cənubi Koreya','Regional mərkəzlər','Yeni regional mərkəzlərin qurumları və iş yerlərini necə cəlb etdiyi, nəqliyyat və şəhər infrastrukturunun rolu.','Seçilmiş regional şəhərləri gücləndirmək.'],['Almaniya','Peşə təhsili','Məktəblər və işəgötürənlər arasında əməkdaşlıq, şagirdlik və praktik təlim.','Yerli işəgötürənlərlə bağlı regional bacarıq mərkəzləri.'],['Azərbaycan','Sübutlarımız','Gənclər arasında sorğu, ekspert müsahibələri və rəsmi statistika hər qərara əsas olacaq.','Hər iddianı etibarlı mənbələrlə yoxlayırıq.']]}};
+let lang=(navigator.language||'').toLowerCase().startsWith('az')?'az':'en';try{const s=localStorage.getItem('bb-lang');if(s==='az'||s==='en')lang=s}catch(e){}
+const g=p=>p.split('.').reduce((o,k)=>o&&o[k],TX[lang]);
+const C=['#0b6fa4','#3f7d2a','#b3202f','#8a5d00'],IDS=['brief','problem','gap','hub','story','region','abroad','pilot','next','risks','budget','money','help','survey','get'],NAVIDS=['problem','gap','hub','region','pilot','money','help','survey','get'],W=[30,25,20,15,10];
+let pi=0,who='Aysel',ri=0,ti=0;
+const REG=[[3,3,4,4,3],[5,4,3,3,4],[5,4,4,4,3],[4,4,3,3,3]]; /* EDIT: Shamkir, Zagatala, Goychay, Lankaran; order = criteria */
+const RN=()=>TX[lang].cities.slice(0,4);
+function pillar(i){pi=i;const D=TX[lang],p=D.P[i];$('#pp').innerHTML=D.parts.map((n,j)=>`<button aria-pressed="${i==j}" data-i="${j}">${n}</button>`).join('');
+ $$('#pp button').forEach(b=>b.onclick=()=>pillar(+b.dataset.i));
+ const m=D.parts.map((n,j)=>{const x=j%2*170+5,y=(j>>1)*100+5;return `<g data-i="${j}" tabindex="0" role="button" aria-label="${n}"><rect x="${x}" y="${y}" width="160" height="90" style="fill:${i==j?C[j]:'var(--alt)'};stroke:${C[j]};stroke-width:2"/><text x="${x+80}" y="${y+52}" text-anchor="middle" style="fill:${i==j?'#fff':'var(--ink)'}" font-family="sans-serif" font-weight="700" font-size="15">${n}</text></g>`}).join('');
+ $('#pillars').innerHTML=`<div class="panel"><div>${PIC[i]}<h3>${p[0]}</h3><p>${p[1]}</p><ul>${p[2].map(x=>`<li>${x}</li>`).join('')}</ul><div class="callout"><b>${D.ex}:</b> ${p[3]}</div></div><svg class="hubmap" viewBox="0 0 340 200">${m}</svg></div>`;
+ $$('#pillars g').forEach(e=>{e.onclick=()=>pillar(+e.dataset.i);e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();pillar(+e.dataset.i);$('#pillars g[data-i="'+e.dataset.i+'"]').focus()}}})}
+let si=0;
+function sector(){const D=TX[lang],S=D.S[si];$('#sector').innerHTML=`<h3>${D.sx[0]}</h3><p style="color:var(--muted)">${D.sx[1]}</p><div class="tabs" id="sx">${D.S.map((x,i)=>`<button aria-pressed="${i==si}" data-i="${i}">${x[0]}</button>`).join('')}</div><div class="cells">${D.sxl.map((l,i)=>`<div class="cell st" style="--c:${C[i]}"><p class="kick">${l}</p><p style="color:var(--ink)">${S[i+1]}</p></div>`).join('')}</div>`;
+ $$('#sx button').forEach(b=>b.onclick=()=>{si=+b.dataset.i;sector()})}
+function story(){const D=TX[lang],a=D.J[who];$('#who').innerHTML=Object.keys(D.J).map(n=>`<button aria-pressed="${n==who}" data-n="${n}">${n}</button>`).join('');
+ $$('#who button').forEach(b=>b.onclick=()=>{who=b.dataset.n;story()});$('#goal').textContent=a[0];$('#av').innerHTML=AV[who];
+ $('#jny').innerHTML=a.slice(1).map((t,i)=>`<div class="cell st" style="--c:${C[i]}"><h3>${D.parts[i]}</h3><p>${t}</p></div>`).join('')}
+const PT=[[40.8297,46.0178],[41.6296,46.6436],[40.6536,47.7406],[38.7536,48.8511],[40.4093,49.8671]]; /* Shamkir, Zagatala, Goychay, Lankaran, Baku */
+const WG=[[1269.3,-2],[807.3,-1],[782.4,-1],[727.6,-1],[722.5,0],[718.9,-1],[686.2,-1],[675.4,-1],[647.6,-1],[645.3,-1],[634.6,3],[634.5,-1],[622.1,1],[621.2,2]]; /* AZN/month 2024 by economic region; 2nd value = candidate index (Shamkir,Zagatala,Goychay,Lankaran) */
+const EV=[[722.5,null],[622.1,null],[621.2,8.4],[634.6,null]];
+let gm=0;
+function gap(){const D=TX[lang];$('#gk').innerHTML=D.gk.map(k=>`<div class="stat"><b>${k[0]}</b><small>${k[1]}</small></div>`).join('');
+ $('#gt').innerHTML=D.gtog.map((t,i)=>`<button aria-pressed="${i==gm}" data-i="${i}">${t}</button>`).join('');
+ $$('#gt button').forEach(b=>b.onclick=()=>{gm=+b.dataset.i;gap()});
+ $('#gapc').innerHTML=WG.map((w,i)=>{const pc=w[0]/1269.3*100,c=w[1]>=0?'c':w[1]==-2?'k':'';const tag=w[1]>=0?` <em>${D.cities[w[1]]}</em>`:'';
+  return `<div class="gb ${c}"><span class="gl">${D.gapN[i]}${tag}</span><div class="track"><div class="fill" style="width:0" data-w="${pc}"></div></div><b>${gm?Math.round(pc)+'%':Math.round(w[0])}</b></div>`}).join('');
+ $('#gsrc').innerHTML=D.gsrc;requestAnimationFrame(()=>requestAnimationFrame(()=>$$('#gapc .fill').forEach(f=>f.style.width=f.dataset.w+'%')))}
+const BD=[12000,6000,7500,6000,3000,3500];let bp=125;
+function bdOut(){const D=TX[lang],sub=BD.reduce((a,b)=>a+b,0),ct=Math.round(sub*.1),tot=sub+ct,f=n=>Math.round(n).toLocaleString(lang==='az'?'az-AZ':'en-US');
+ const parts=BD.map((v,i)=>({n:D.bdL[i],v,c:C[i%4]})).concat([{n:D.bdC,v:ct,c:'#7a7f86'}]);
+ $('#bdo').innerHTML=`<p class="note">${D.bdT}</p><div class="big">${f(tot)} ${D.bdA}</div><p class="note">${D.bdU}: ${f(tot/1.7)}</p><div class="stack" role="img" aria-label="${D.bdT}">${parts.map(x=>`<i style="width:${x.v/tot*100}%;background:${x.c}" title="${x.n}"></i>`).join('')}</div>`+parts.map(x=>`<p class="legend"><b style="background:${x.c}"></b>${x.n}: ${f(x.v)} ${D.bdA} (${Math.round(x.v/tot*100)}%)</p>`).join('')+`<hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><p><b>${D.bdE}: ${f(tot/bp)} ${D.bdA}</b> (≈ $${f(tot/bp/1.7)})</p>`}
+function budget(){const D=TX[lang];$('#bdi').innerHTML=D.bdL.map((l,i)=>`<label for="b${i}">${l} (${D.bdA})</label><input id="b${i}" type="number" min="0" step="500" value="${BD[i]}">`).join('')+`<label for="bp">${D.bdP}: <b id="bpv">${bp}</b></label><input id="bp" type="range" min="100" max="150" step="5" value="${bp}">`;
+ BD.forEach((_,i)=>$('#b'+i).oninput=e=>{BD[i]=Math.max(0,+e.target.value||0);bdOut()});$('#bp').oninput=e=>{bp=+e.target.value;$('#bpv').textContent=bp;bdOut()};bdOut()}
+const SC={brief:'#0b6fa4',problem:'#c62828',gap:'#0b6fa4',hub:'#2e7d32',story:'#6a3fb5',region:'#00796b',abroad:'#a64b05',pilot:'#1565c0',next:'#ad1457',risks:'#bf360c',budget:'#00695c',money:'#7b1fa2',help:'#c2185b',survey:'#01579b',get:'#2e7d32'};
+Object.keys(SC).forEach(k=>{const e=$('#'+k);e&&e.style.setProperty('--s',SC[k])});
+const sv=(id,top,bot,body)=>`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bot}"/></linearGradient></defs><rect width="320" height="200" fill="url(#${id})"/>${body}</svg>`;
+const SCN=[
+sv('s0','#8fd3f4','#fff3c4','<circle cx="260" cy="48" r="22" fill="#ffd54f"/><path d="M0 130Q70 90 140 120T320 105V200H0Z" fill="#9ccc65"/><path d="M-10 150Q120 132 330 176" stroke="#4fc3f7" stroke-width="12" fill="none"/><path d="M0 160Q90 125 170 150T320 140V200H0Z" fill="#689f38" opacity=".92"/><path d="M0 184Q100 160 200 178T320 170V200H0Z" fill="#33691e"/><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M80 120V74M80 74V50M80 74l-17 10M80 74l17 10"/></g><g stroke="#fbc02d" stroke-width="2" opacity=".8"><path d="M200 168l30-8M215 176l40-9M240 182l50-10"/></g>'),
+sv('s1','#b39ddb','#ffe0b2','<circle cx="70" cy="54" r="18" fill="#fff59d"/><path d="M0 150L58 78L100 118L152 56L216 128L262 88L320 140V200H0Z" fill="#7e57c2"/><path d="M58 78l-14 20 9-4 6 7 8-7 9 4zM152 56l-16 24 9-4 7 7 7-7 9 4zM262 88l-12 17 8-3 4 5 6-5 7 3z" fill="#fff"/><path d="M0 172Q80 140 160 166T320 150V200H0Z" fill="#2e7d32"/><path d="M36 178l11-32 11 32zM56 180l9-26 9 26zM236 176l10-30 10 30zM258 180l8-24 8 24z" fill="#1b5e20"/>'),
+sv('s2','#ffcc80','#ffab91','<circle cx="60" cy="56" r="24" fill="#fff59d"/><path d="M0 150Q100 130 200 150T320 140V200H0Z" fill="#a1887f"/><rect x="150" y="100" width="12" height="72" fill="#6d4c41"/><g fill="#388e3c"><circle cx="156" cy="84" r="46"/><circle cx="118" cy="106" r="30"/><circle cx="194" cy="106" r="30"/></g><g fill="#c62828"><circle cx="140" cy="80" r="9"/><circle cx="174" cy="92" r="9"/><circle cx="124" cy="112" r="8"/><circle cx="192" cy="114" r="8"/><circle cx="158" cy="58" r="8"/></g><g fill="#8e0000"><path d="M135 71h10l-5-6zM169 83h10l-5-6zM153 49h10l-5-6z"/></g><g fill="#c62828"><circle cx="250" cy="176" r="7"/><circle cx="266" cy="182" r="7"/></g>'),
+sv('s3','#81d4fa','#e1f5fe','<circle cx="250" cy="44" r="20" fill="#ffee58"/><rect y="100" width="320" height="30" fill="#0288d1"/><path d="M0 100h320" stroke="#fff" stroke-width="2" opacity=".6"/><path d="M0 132Q80 100 160 126T320 116V200H0Z" fill="#81c784"/><path d="M0 152Q90 122 180 150T320 140V200H0Z" fill="#4caf50"/><path d="M0 176Q100 150 200 173T320 163V200H0Z" fill="#2e7d32"/><g stroke="#c8e6c9" stroke-width="2" fill="none" opacity=".75"><path d="M10 162Q100 136 190 158T320 150"/><path d="M0 188Q110 166 210 185T320 178"/><path d="M20 142Q100 118 180 140T320 128"/></g><path d="M60 98l18-2-6 8z" fill="#fff"/>')];
+const PIC=[
+`<svg class="pic" viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="14" fill="#e1f0f8"/><rect x="30" y="34" width="60" height="38" rx="6" fill="#0b6fa4"/><path d="M48 34v-8a4 4 0 014-4h16a4 4 0 014 4v8" stroke="#0b6fa4" stroke-width="5" fill="none"/><rect x="30" y="50" width="60" height="4" fill="#e1f0f8"/><rect x="55" y="46" width="10" height="12" rx="2" fill="#ffd54f"/></svg>`,
+`<svg class="pic" viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="14" fill="#e6f1df"/><rect x="32" y="22" width="56" height="38" rx="4" fill="#3f7d2a"/><rect x="37" y="27" width="46" height="28" fill="#e6f1df"/><path d="M24 64h72l-6 8H30z" fill="#2e5d1e"/><path d="M46 48l8-8 6 6 10-12" stroke="#3f7d2a" stroke-width="3" fill="none"/></svg>`,
+`<svg class="pic" viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="14" fill="#f8e3e5"/><path d="M26 46L60 18l34 28z" fill="#b3202f"/><rect x="34" y="46" width="52" height="30" fill="#ef9a9a"/><rect x="54" y="56" width="12" height="20" fill="#7f1d1d"/><rect x="40" y="52" width="9" height="9" fill="#fff"/><rect x="71" y="52" width="9" height="9" fill="#fff"/></svg>`,
+`<svg class="pic" viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" rx="14" fill="#f6ecd2"/><rect x="18" y="34" width="54" height="28" rx="6" fill="#d98200"/><rect x="23" y="39" width="12" height="9" fill="#f6ecd2"/><rect x="39" y="39" width="12" height="9" fill="#f6ecd2"/><rect x="55" y="39" width="12" height="9" fill="#f6ecd2"/><circle cx="32" cy="64" r="6" fill="#333"/><circle cx="58" cy="64" r="6" fill="#333"/><rect x="92" y="46" width="4" height="26" fill="#6d4c41"/><circle cx="94" cy="38" r="16" fill="#43a047"/></svg>`];
+const AV={Aysel:'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#ffd54f"/><path d="M10 64c0-14 10-20 22-20s22 6 22 20z" fill="#37474f"/><path d="M19 30c0-14 7-19 13-19s13 5 13 19c0 6-2 14-4 18h-4V30H27v18h-4c-2-4-4-12-4-18z" fill="#3e2723"/><circle cx="32" cy="29" r="11" fill="#f1c9a5"/><path d="M21 26c3-9 19-9 22 0-6-3-16-3-22 0z" fill="#3e2723"/></svg>',
+Elvin:'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#4fc3f7"/><path d="M10 64c0-14 10-20 22-20s22 6 22 20z" fill="#1565c0"/><circle cx="32" cy="29" r="12" fill="#e0b48f"/><path d="M20 27c0-10 8-14 12-14s12 4 12 14c-6-4-18-4-24 0z" fill="#212121"/></svg>',
+Nigar:'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#f48fb1"/><path d="M10 64c0-14 10-20 22-20s22 6 22 20z" fill="#6a1b9a"/><circle cx="32" cy="10" r="6" fill="#4e342e"/><circle cx="32" cy="29" r="12" fill="#f1c9a5"/><path d="M20 28c0-9 7-13 12-13s12 4 12 13c-6-4-18-4-24 0z" fill="#4e342e"/></svg>'};
+const SLUG=['shamkir','zagatala','goychay','lankaran'],ECO=[4,12,13,10];
+function towns(){const D=TX[lang],r=RN().map((n,i)=>sc(REG[i])),best=r.indexOf(Math.max(...r));
+ $('#towns').innerHTML=D.cities.slice(0,4).map((n,i)=>{const w=EV[i][0],pc=Math.round(w/1269.3*100);return `<article class="town ${ri==i?'sel':''}"><div class="fig">${i==best?`<span class="bdg">${D.tcR}</span>`:''}${SCN[i]}<img src="photos/${SLUG[i]}.jpg" alt="${n}" loading="lazy" onerror="this.remove()"></div><div class="tb"><h3>${n}</h3><p class="note">${D.gapN[ECO[i]]} · ${Math.round(w)} AZN (${D.mapB(pc)})</p><p>${D.foc[i]}</p><button class="btn o kb" data-i="${i}">${D.tcB}</button></div></article>`}).join('');
+ $$('#towns .kb').forEach(b=>b.onclick=()=>{ri=+b.dataset.i;region();MK[ri]&&MK[ri].openPopup();$('#map').scrollIntoView({behavior:'smooth',block:'center'})})}
+let rli=0;
+const U0=()=>location.href.split('#')[0];
+function ckGet(){try{return JSON.parse(localStorage.getItem('bb-chk')||'[]')}catch(e){return[]}}
+function tick(i){const c=ckGet();if(!c.includes(i)){c.push(i);try{localStorage.setItem('bb-chk',JSON.stringify(c))}catch(e){}}chkR()}
+function chkR(){const D=TX[lang],c=ckGet();$('#chk').innerHTML=D.chk.map((t,i)=>`<label class="ck ${c.includes(i)?'d':''}"><input type="checkbox" data-i="${i}" ${c.includes(i)?'checked':''}><span>${t}</span></label>`).join('')+`<div class="track" style="margin-top:16px"><div class="fill" style="width:${c.length/5*100}%;background:var(--acc)"></div></div><p><b>${D.chkP(c.length)}</b></p>${c.length>=5?`<div class="callout">${D.chkOk}</div>`:''}`;
+ $$('#chk input').forEach(x=>x.onchange=()=>{const a=ckGet(),i=+x.dataset.i,k=a.indexOf(i);if(x.checked&&k<0)a.push(i);if(!x.checked&&k>=0)a.splice(k,1);try{localStorage.setItem('bb-chk',JSON.stringify(a))}catch(e){}chkR()})}
+function help(){const D=TX[lang];
+ $('#rl').innerHTML=D.rl.map((r,i)=>`<button aria-pressed="${i==rli}" data-i="${i}">${r[0]}</button>`).join('');
+ $$('#rl button').forEach(b=>b.onclick=()=>{rli=+b.dataset.i;help()});const r=D.rl[rli];
+ $('#rlp').innerHTML=`<div class="cells">${D.rlL.map((l,i)=>`<div class="cell st" style="--c:${C[i]}"><p class="kick">${l}</p><p style="color:var(--ink)">${r[i+1]}</p></div>`).join('')}</div><div class="row"><button class="btn" id="rlb">${D.rlB}</button></div>`;
+ $('#rlb').onclick=()=>{$('#role').selectedIndex=rli;$('#join').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#msg').focus({preventScroll:true}),700)};
+ chkR();
+ $('#kit').innerHTML=D.kit.map((k,i)=>`<div class="cell"><h3>${k[0]}</h3><p>${k[1]}</p><button class="btn o kb" data-i="${i}">${D.kitC}</button></div>`).join('');
+ $$('#kit .kb').forEach(b=>b.onclick=async()=>{const t=D.kit[+b.dataset.i][1]+' '+U0();try{await navigator.clipboard.writeText(t)}catch(e){prompt('',t)}b.textContent=D.kitD;tick(0)})}
+function survey(){const D=TX[lang],v=D.sv,o=a=>a.map(x=>`<option>${x}</option>`).join('');$('#sv').className='srv';
+ $('#sv').innerHTML=`<label for="s1">${v.q[0]}</label><select id="s1" name="region"><option value="">—</option>${o(v.regions)}</select>
+<label>${v.q[1]}</label><div class="sc" role="radiogroup" aria-label="${v.q[1]}"><span class="note">${v.sat[0]}</span>${[1,2,3,4,5].map(n=>`<label><input type="radio" name="sat" value="${n}">${n}</label>`).join('')}<span class="note">${v.sat[1]}</span></div>
+<label for="s3">${v.q[2]}</label><select id="s3" name="priority"><option value="">—</option>${o(v.prio)}</select>
+<label>${v.q[3]}</label><div class="ch" role="group" aria-label="${v.q[3]}">${v.ind.map(x=>`<label><input type="checkbox" name="ind" value="${x}">${x}</label>`).join('')}</div>
+<label>${v.q[4]}</label><div class="sc" role="radiogroup" aria-label="${v.q[4]}">${v.yn.map(x=>`<label><input type="radio" name="hub" value="${x}">${x}</label>`).join('')}</div>
+<label for="s6">${v.q[5]}</label><textarea id="s6" name="idea" rows="3"></textarea>
+<label for="s7">${v.q[6]}</label><select id="s7" name="who">${o(v.who)}</select>
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"><div class="row"><button class="btn" type="submit" id="svb">${v.send}</button></div><p class="note">${v.anon}</p>`;$('#svs').textContent=''}
+let ni=0;
+function extra(){const D=TX[lang],H=['#gap','#gap','#hub','#pilot','#get'];
+ $('#bf').innerHTML=D.bf.map((c,i)=>`<a class="cell bf" href="${H[i]}"><span class="kick">0${i+1} · ${c[0]}</span><p>${c[1]}</p><span class="more">→</span></a>`).join('');
+ $('#ask').innerHTML=D.ask.map((c,i)=>`<div class="cell st" style="--c:${C[i]}"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');
+ $('#rkc').innerHTML=D.rk.map(c=>`<div class="cell"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');
+ $('#mt').innerHTML=`<tr>${D.mHd.map(h=>`<th>${h}</th>`).join('')}</tr>`+D.M.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+ $('#st3').innerHTML=D.stg.map((t,i)=>`<button aria-pressed="${i==ni}" data-i="${i}"><small>${t[0]}</small><b>${t[1]}</b></button>`).join('');
+ $$('#st3 button').forEach(b=>b.onclick=()=>{ni=+b.dataset.i;extra()});$('#st3i').innerHTML=`<b>${D.stg[ni][0]}: ${D.stg[ni][1]}.</b> ${D.stg[ni][2]}`}
+const SEC=()=>$$('header.hero,section');
+function pmGo(d){const l=SEC();if(d>0){const n=l.find(e=>e.getBoundingClientRect().top>12);n&&n.scrollIntoView({behavior:'smooth'})}else{const q=[...l].reverse().find(e=>e.getBoundingClientRect().top<-12);q&&q.scrollIntoView({behavior:'smooth'})}}
+$('#pm').onclick=()=>{const r=document.documentElement,on=r.classList.toggle('pres');$('#pm').setAttribute('aria-pressed',on);if(on){const h=$('#hint');h.textContent=TX[lang].hint;h.classList.add('show');setTimeout(()=>h.classList.remove('show'),4000)}};
+addEventListener('keydown',e=>{if(!document.documentElement.classList.contains('pres')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ if(['ArrowRight','ArrowDown','PageDown'].includes(e.key)){e.preventDefault();pmGo(1)}else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();pmGo(-1)}else if(e.key==='Escape')$('#pm').click()});
+let MAP,MK=[];
+function initMap(){const el=$('#map');if(!window.L){el.innerHTML='<p class="note" style="padding:20px">'+TX[lang].mapErr+'</p>';return}
+ try{MAP=L.map(el,{scrollWheelZoom:false}).setView([40.3,48],7);
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:12,attribution:'&copy; OpenStreetMap contributors'}).addTo(MAP);
+ PT.slice(0,4).forEach((p,i)=>{L.polyline([PT[4],p],{color:'#0b6fa4',weight:2,dashArray:'6 6',opacity:.7}).addTo(MAP);
+  const m=L.marker(p).addTo(MAP);m.bindTooltip('',{permanent:true,direction:'top',offset:[0,-12]});m.bindPopup('');m.on('click',()=>{ri=i;region();m.openPopup()});MK.push(m)});
+ const b=L.marker(PT[4],{icon:L.divIcon({className:'',html:'<div class="pin bk"></div>',iconSize:[18,18]})}).addTo(MAP);b.bindTooltip('',{permanent:true,direction:'top',offset:[0,-12]});MK.push(b);
+ MAP.fitBounds(PT,{padding:[50,50]});mapSync()}catch(e){el.innerHTML='<p class="note" style="padding:20px">'+TX[lang].mapErr+'</p>';MAP=null}}
+function mapSync(){if(!MAP)return;const D=TX[lang],n=D.cities;
+ MK.forEach((m,i)=>{m.setTooltipContent(n[i]);if(i<4){m.setIcon(L.divIcon({className:'',html:`<div class="pin${i==ri?' sel':''}" style="--c:${C[i]}"></div>`,iconSize:[18,18]}));m.setPopupContent(`<b>${n[i]}</b><br>${D.mapS}: ${sc(REG[i]).toFixed(2)} / 5<br>${D.foc[i]}<br>${D.mapW}: ${Math.round(EV[i][0])} AZN (${D.mapB(Math.round(EV[i][0]/1269.3*100))})${EV[i][1]?`<br>${D.mapU}: ${EV[i][1]}%`:''}`)}})}
+addEventListener('load',initMap);
+const sc=s=>s.reduce((a,v,i)=>a+v*W[i],0)/100;
+function region(){const D=TX[lang];$('#rg').innerHTML=RN().map((r,i)=>`<button aria-pressed="${i==ri}" data-i="${i}">${r}</button>`).join('');
+ $$('#rg button').forEach(b=>b.onclick=()=>{ri=+b.dataset.i;region();MK[ri]&&MK[ri].openPopup()});
+ $('#crit').innerHTML=D.crit.map((c,i)=>`<div class="crit"><div><label for="c${i}"><b>${c[0]}</b> <small>${c[1]}</small></label><b id="v${i}">${REG[ri][i]}</b></div><input id="c${i}" type="range" min="1" max="5" value="${REG[ri][i]}"></div>`).join('');
+ D.crit.forEach((_,i)=>$('#c'+i).oninput=e=>{REG[ri][i]=+e.target.value;$('#v'+i).textContent=e.target.value;rank()});rank()}
+function rank(){const r=RN().map((n,i)=>[n,sc(REG[i]),i]).sort((a,b)=>b[1]-a[1]);
+ $('#rank').innerHTML=r.map((x,i)=>`<div class="bar ${i?'':'top'}"><span>${x[0]}</span><div class="track"><div class="fill" style="width:${x[1]/5*100}%"></div></div><b>${x[1].toFixed(2)}</b></div>`).join('')+`<p><b>${TX[lang].best}: ${r[0][0]}</b></p><div class="callout"><b>${TX[lang].recT}: ${r[0][0]}</b><br>${TX[lang].rec[r[0][2]]}<br><span class="note">${TX[lang].recR}: ${r[1][0]}</span></div>`;mapSync();towns()}
+function tl(){const T=TX[lang].T;$('#tl').innerHTML=T.map((t,i)=>`<button aria-pressed="${i==ti}" data-i="${i}"><small>${t[0]}</small><b>${t[1]}</b></button>`).join('');
+ $$('#tl button').forEach(b=>b.onclick=()=>{ti=+b.dataset.i;tl()});$('#tlinfo').innerHTML=`<b>${T[ti][0]}: ${T[ti][1]}.</b> ${T[ti][2]}`}
+function render(){const D=TX[lang];document.documentElement.lang=lang;document.title=D.title;
+ $$('[data-t]').forEach(e=>e.textContent=g(e.dataset.t));$('#msg').placeholder=D.ph;
+ $('#links').innerHTML=D.nav.map((n,i)=>`<a href="#${NAVIDS[i]}" style="margin-right:18px">${n}</a>`).join('');
+ $$('[data-h]').forEach(e=>{const h=D.h[e.dataset.h];e.innerHTML=`<span class="num">${e.dataset.n}</span><div><p class="kick">${h[0]}</p><h2>${h[1]}</h2><p class="lead">${h[2]}</p></div>`});
+ $('#sum').innerHTML=D.sum.map((s,i)=>`<div><span>0${i+1}</span><b>${s[0]}</b>${s[1]}</div>`).join('');
+ $('#pc').innerHTML=D.pc.map(c=>`<div class="cell"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');
+ $('#fc').innerHTML=D.fc.map(c=>`<div class="cell"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');
+ $('#sdg').innerHTML=D.sdg.map((c,i)=>`<div style="--c:${['#8f1838','#c2185b','#8a5d00'][i]}"><b>${c[0]}</b>${c[1]}</div>`).join('');
+ $('#role').innerHTML=D.roles.map(r=>`<option>${r}</option>`).join('');
+ D.cities.forEach((c,i)=>$('#c'+i).textContent=c);$('#cas').textContent=D.cas;$('.map').setAttribute('aria-label',D.mapAria);$$('.map .pt').forEach(g=>{const i=+g.dataset.i;g.setAttribute('aria-label',D.cities[i]);g.onclick=()=>{ri=i;region();MK[ri]&&MK[ri].openPopup();$('#region').scrollIntoView({behavior:'smooth'})};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.onclick()}}});
+ $$('.sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==lang));
+ extra();budget();help();survey();gap();$('#aligned').innerHTML=D.align;$('#bk').innerHTML=D.bk.map(c=>`<div class="cell"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');$('#wy').innerHTML=D.wy.map(c=>`<div class="cell"><h3>${c[0]}</h3><p>${c[1]}</p></div>`).join('');pillar(pi);sector();$('#ac').innerHTML=D.ab.map((a,i)=>`<div class="cell st" style="--c:${C[i]}"><p class="kick">${a[0]}</p><h3>${a[1]}</h3><p>${a[2]}</p><p style="margin-top:10px;color:var(--ink)"><b>${D.adl}:</b> ${a[3]}</p></div>`).join('');story();region();tl();onScroll();watch()}
+$$('.sw button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('bb-lang',lang)}catch(e){}render()});
+$('#theme').onclick=()=>{const r=document.documentElement;const d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=d?'light':'dark'};
+/* scroll: progress, active nav, reveal, counters */
+function onScroll(){const h=document.documentElement;$('#prog').style.width=(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight)*100)+'%';
+ let c=null;IDS.forEach(id=>{if($('#'+id).getBoundingClientRect().top<innerHeight*.4)c=id});const k=IDS.indexOf(c);let a2=null;NAVIDS.forEach(n=>{if(IDS.indexOf(n)<=k)a2=n});$('#prog').style.background=c&&SC[c]?SC[c]:'';$$('#links a').forEach(a=>a.classList.toggle('on',!!c&&a.getAttribute('href')==='#'+a2))}
+addEventListener('scroll',onScroll,{passive:true});
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{threshold:.1});
+function watch(){$$('.cells,.rank,.tl,form,.sdg,.sum,.panel,.stat3,#gapc').forEach(el=>{if(!el.classList.contains('rv')){el.classList.add('rv');rv.observe(el)}})}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.disconnect();$$('[data-n]').forEach(el=>{if(!el.classList.contains('stat')&&el.tagName==='B'){const n=+el.dataset.n;if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=n;return}let k=0;const id=setInterval(()=>{k+=Math.max(1,Math.round(n/30));if(k>=n){k=n;clearInterval(id)}el.textContent=k},30)}})}),{threshold:.4});io.observe($('#stats'));
+/* share, QR, email */
+const EMAIL='adnankhalidov25@gmail.com',U=location.href.split('#')[0];
+$('#pr').onclick=()=>print();
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(U);$('#cp').textContent=TX[lang].copied}catch(e){prompt('Link',U)}};
+$('#sh').onclick=()=>navigator.share?navigator.share({title:document.title,url:U}).catch(()=>{}):$('#cp').click();
+$('#wa').href='https://wa.me/?text='+encodeURIComponent('Beyond Baku: '+U);
+$('#tg').href='https://t.me/share/url?url='+encodeURIComponent(U)+'&text='+encodeURIComponent('Beyond Baku');
+addEventListener('load',()=>{if(window.QRCode&&/^https?:/.test(U))new QRCode($('#qr'),{text:U,width:140,height:140});else $('#qr').textContent=TX[lang].qrW});
+$('#sv').onsubmit=async e=>{e.preventDefault();const f=e.target,D=TX[lang],v=D.sv,st=$('#svs'),fd=new FormData(f);if(fd.get('_honey'))return;
+ if(!fd.get('region')||!fd.get('sat')||!fd.get('priority')){st.textContent=v.need;return}
+ const b=$('#svb');b.disabled=true;st.textContent=D.sending;
+ try{const r=await fetch('https://formsubmit.co/ajax/'+EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({region:fd.get('region'),satisfaction_1_to_5:fd.get('sat'),first_priority:fd.get('priority'),industries:fd.getAll('ind').join(', '),hub_useful:fd.get('hub')||'',best_idea:fd.get('idea'),respondent:fd.get('who'),language:lang,_subject:'Beyond Baku: survey response',_template:'table',_captcha:'false'})});
+  const j=await r.json();if(!r.ok||String(j.success)!=='true')throw 0;f.reset();st.innerHTML=v.ok+' <button class="btn o kb" type="button" id="svsh">'+D.share+'</button>';$('#svsh').onclick=()=>$('#sh').click();tick(1)}
+ catch(x){st.textContent=v.err}
+ const b2=$('#svb');if(b2)b2.disabled=false};
+['#sh','#cp','#wa','#tg'].forEach(i=>$(i).addEventListener('click',()=>tick(0)));
+$('#join').onsubmit=async e=>{e.preventDefault();const f=e.target,D=TX[lang],st=$('#fs'),b=$('#sb');const v=n=>f.elements[n].value;if(v('_honey'))return;
+ b.disabled=true;st.textContent=D.sending;
+ try{const r=await fetch('https://formsubmit.co/ajax/'+EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:v('nm'),role:v('role'),message:v('msg'),_subject:'Beyond Baku: new message ('+v('role')+')',_template:'table',_captcha:'false'})});
+  const j=await r.json();if(!r.ok||String(j.success)!=='true')throw 0;st.textContent=D.ok;f.reset();tick(4)}
+ catch(x){st.innerHTML=D.err+' <a href="mailto:'+EMAIL+'">'+EMAIL+'</a>'}
+ b.disabled=false};
+render();
 </script>
 </body>
 </html>
