@@ -138,6 +138,17 @@ footer{background:linear-gradient(115deg,#0b2540,#0b4f7c 60%,#1f7a52)}
 .bdg{position:absolute;top:10px;left:10px;z-index:2;background:#fff;color:#0b2540;padding:3px 10px;font:700 .75rem var(--ui);border-radius:2px}
 .pic{display:block;width:120px;height:90px;margin-bottom:12px}.av svg{width:64px;height:64px;border-radius:50%;display:block}
 @media print{.hero::before{display:none}}
+
+/* hero fits the first screen */
+.hero{min-height:calc(100svh - 60px);display:flex;flex-direction:column;justify-content:center;padding:28px 0 24px}
+.hero>.wrap{width:100%}.hg{min-height:0}.hg>div:first-child{min-width:0}
+.hero h1{font-size:clamp(2.8rem,min(9vw,15vh),5.4rem);margin-bottom:.3rem}
+.hero .lead{font-size:clamp(1.05rem,min(2.3vw,3.2vh),1.4rem)}
+.hero .row{margin:18px 0}
+.map{display:block;width:100%;height:auto;max-width:560px;max-height:calc(100svh - 310px);margin:0 auto}
+.sum{margin-top:20px}.sum div{padding:12px 18px 2px 0;font-size:.93rem;line-height:1.45}.sum b{font-size:1.02rem}
+.hero::before{border-radius:50%;filter:blur(70px);opacity:.85;width:56vw;height:56vw;max-width:760px;max-height:760px;right:-6%;top:-18%;background:conic-gradient(from 120deg,rgba(0,181,226,.35),rgba(239,51,64,.22),rgba(80,158,47,.3),rgba(0,181,226,.35))}
+@media(max-width:860px){.map{display:none}.hero{min-height:auto}}
 </style>
 </head>
 <body>
